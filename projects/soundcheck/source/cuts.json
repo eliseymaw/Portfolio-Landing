@@ -1,0 +1,28 @@
+{
+  "wide": {
+    "length": 240,
+    "one": 7,
+    "dino": 40,
+    "trim": 0,
+    "shock": 84,
+    "roar": 97,
+    "blink": 111,
+    "recover": 131,
+    "two": 145,
+    "end": 194,
+    "hold": 6
+  },
+  "tall": {
+    "length": 216,
+    "one": 3,
+    "dino": 35,
+    "trim": 6,
+    "shock": 74,
+    "roar": 87,
+    "blink": 101,
+    "recover": 116,
+    "two": 126,
+    "end": 173,
+    "hold": 4
+  }
+}

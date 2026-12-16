@@ -1,0 +1,3 @@
+# Preserve the byte checksums in source/SHA256SUMS.txt on every checkout.
+source/** -text !eol
+*.vtt text eol=lf

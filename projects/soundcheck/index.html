@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Проверка звука · Две монтажные версии · Елисей</title>
+  <meta name="description" content="Робот просит динозавра сказать «раз». Десять секунд для широкого экрана и девять для телефона. Сравните ракурсы и реакцию звукорежиссёра.">
+  <link rel="canonical" href="https://eliseymaw.github.io/sayeli-portfolio/projects/soundcheck/">
+  <meta property="og:url" content="https://eliseymaw.github.io/sayeli-portfolio/projects/soundcheck/">
+  <meta property="og:type" content="video.other">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Проверка звука · Две версии одной шутки">
+  <meta property="og:description" content="Робот просит динозавра сказать «раз». Послушайте, что получилось.">
+  <meta property="og:image" content="https://eliseymaw.github.io/sayeli-portfolio/projects/soundcheck/studio.jpg">
+  <meta property="og:image:alt" content="Жёлтый робот в наушниках сидит за микшерным пультом">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:video" content="https://eliseymaw.github.io/sayeli-portfolio/projects/soundcheck/Soundcheck.mp4">
+  <meta property="og:video:type" content="video/mp4">
+  <meta property="og:video:width" content="1280">
+  <meta property="og:video:height" content="720">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="../gallery/onest.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="piece.css">
+  <script defer src="piece.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../../" aria-label="Sayeli, главная страница">Sayeli<span>.</span></a>
+    <nav><a href="../#film">Другие ролики</a><a href="../../#contact">Обсудить проект<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></nav>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Проверка звука</h1>
+      <p>Робот просит динозавра сказать «раз». <br>Послушайте, что получилось.</p>
+    </div>
+    <div class="switch" hidden role="group" aria-label="Выберите формат">
+      <button data-version="wide" aria-pressed="false">16:9 · 10 секунд</button>
+      <button data-version="shorts" aria-pressed="true">9:16 · 9 секунд</button>
+    </div>
+    <div class="films">
+      <figure id="wide">
+        <div class="frame">
+          <video width="1280" height="720" controls playsinline src="Soundcheck.mp4" poster="studio.jpg" preload="none" aria-label="Проверка звука для широкого экрана" aria-describedby="description">
+            <track default kind="captions" src="wide.vtt" srclang="ru" label="Звуки">
+          </video>
+          <button type="button" class="listen" aria-label="Смотреть горизонтальную версию со звуком" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z"/></svg>Смотреть<span>0:10</span>
+          </button>
+        </div>
+        <figcaption>Широкий экран <span>16:9</span><a href="Soundcheck.mp4" aria-label="Открыть MP4 для широкого экрана">MP4</a></figcaption>
+      </figure>
+      <figure id="shorts">
+        <div class="frame">
+          <video width="720" height="1280" controls playsinline src="Soundcheck-Shorts.mp4" poster="dino.jpg" preload="none" aria-label="Проверка звука для телефона" aria-describedby="description">
+            <track default kind="captions" src="shorts.vtt" srclang="ru" label="Звуки">
+          </video>
+          <button type="button" class="listen" aria-label="Смотреть вертикальную версию со звуком" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z"/></svg>Смотреть<span>0:09</span>
+          </button>
+        </div>
+        <figcaption>Shorts <span>9:16</span><a href="Soundcheck-Shorts.mp4" aria-label="Открыть MP4 для телефона">MP4</a></figcaption>
+      </figure>
+    </div>
+    <section class="moments" aria-label="Сравнить монтаж" hidden>
+      <h2>Сравнить кадры</h2>
+      <div class="buttons">
+        <button data-cue="turn" aria-pressed="false">Поворот</button>
+        <button data-cue="shock" aria-pressed="false">Реакция</button>
+        <button data-cue="answer" aria-pressed="false">Финал</button>
+      </div>
+      <p id="status" role="status">Для вертикальной версии я переставил камеру в 3D-сцене и сократил паузы между репликами.</p>
+    </section>
+    <section class="credit" aria-label="Об этой работе">
+      <p id="description">Елисей · 3D-модели, анимация, монтаж, титры и звук. Сценка для портфолио. У робота синтезированный голос.</p>
+      <details>
+        <summary>Сценка в тексте</summary>
+        <p>Звукорежиссёр в наушниках просит динозавра сказать «раз». Раздаётся рёв, индикатор на экране краснеет. Робот щурится и, помолчав, просит чуть погромче. Динозавр поворачивается к зрителю и тихонько пищит.</p>
+      </details>
+    </section>
+  </main>
+  <footer>
+    <a href="https://github.com/eliseymaw/sayeli-portfolio/tree/main/projects/soundcheck">Исходники на GitHub</a>
+    <a href="../lagon/">Дальше · Мальдивы <span aria-hidden="true">→</span></a>
+  </footer>
+</body>
+</html>
