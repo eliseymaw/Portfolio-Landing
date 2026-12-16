@@ -1,0 +1,21 @@
+* text=auto
+*.html text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.eml -text
+*.blend binary
+*.3dm binary
+*.fbx binary
+*.glb binary
+*.stl binary
+*.wav binary
+*.mp3 binary
+*.mp4 binary
+*.woff2 binary
+*.xlsx binary
+*.pdf binary

@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Сверка заявки с прайсом</title>
+<style>
+:root{color-scheme:light;--ink:#142f4d;--sub:#4e647d;--line:#d6e0e9;--light:#eff5ff;--blue:#2256c2;--ok:#05664f;--warn:#985115;--paper:#fff;--bg:#f4f7fa}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--blue)}main,header>div{max-width:1390px;margin:auto;padding:0 clamp(16px,3.8vw,60px)}
+header{background:white;border-bottom:1px solid var(--line)}
+header>div,.flex,.entry,.pricebox,.tool,.tabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header>div{min-height:70px;justify-content:space-between}
+.brand{font-size:19px;font-weight:700;letter-spacing:-.4px;gap:10px}
+.inset{font-size:13px;color:var(--sub)}
+button,select,.button{font:inherit;font-weight:600;letter-spacing:0;border:1px solid #c5d2e0;border-radius:8px;cursor:pointer;background:white;color:var(--ink);padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.28;text-decoration:none}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #3773f7;outline-offset:3px}
+button:disabled,select:disabled{opacity:.55;cursor:default}
+.primary{color:white;background:var(--blue);border-color:var(--blue)}
+button:hover:not(:disabled),.button:hover{background:#edf4ff;border-color:#aec6f5}
+.primary:hover:not(:disabled){background:#18469f;border-color:#18469f}
+.link{border:0;background:transparent;color:var(--blue);padding:6px 4px;font-size:14px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3.05vw,39px);line-height:1.2;letter-spacing:-1.1px;font-weight:650}
+h2{font-size:22px;letter-spacing:-.6px;line-height:1.25}h3{font-size:16px}
+small,.small{font-size:13px;color:var(--sub);line-height:1.45}
+.entry{margin:32px 0 23px;justify-content:space-between;align-items:flex-end}
+.entry p{margin-top:8px;color:var(--sub)}
+.workspace{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(330px,1fr);gap:22px;align-items:start}
+.sheet,aside,dialog{background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.sheet{overflow:hidden}
+.tabs{gap:20px;padding:0 20px;flex-wrap:nowrap;border-bottom:1px solid var(--line)}
+.tabs button{padding:16px 0 13px;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--sub);font-size:14px;background:none;gap:6px;white-space:nowrap}
+.tabs button:hover:not(:disabled){color:var(--blue);background:transparent}
+.tabs button[aria-pressed=true]{color:var(--blue);border-color:var(--blue)}
+.tabs b{font-weight:600;font-size:12px;background:#eef2f6;padding:2px 6px;border-radius:6px;color:var(--sub)}
+.tabs button[aria-pressed=true] b{color:var(--blue);background:var(--light)}
+.listgrid{display:grid;grid-template-columns:minmax(0,1fr) 13% minmax(120px,24%) 16%;column-gap:9px;width:100%;text-align:left;align-items:center}
+.headrow{padding:12px 19px;font-size:12.5px;color:var(--sub);background:#fafbfd}
+.row{border:0;border-top:1px solid #e6ecf1;border-radius:0;border-left:4px solid transparent;padding:12px 19px 12px 15px;font-size:14px;font-weight:400;line-height:1.35;min-height:70px}
+.row:hover:not(:disabled){border-color:transparent;border-top-color:var(--line)}
+.row[aria-current=true],.row[aria-current=true]:hover{border-left-color:var(--blue);background:#edf4ff}
+.row small,.row .name{display:block;overflow-wrap:anywhere}
+.row small{font-size:12px;margin-top:3px}
+.row .name{font-weight:600}
+.money,.right{text-align:right}
+.money{font-weight:650;word-break:normal;overflow-wrap:anywhere}
+.st{color:var(--ok);font-size:13px;font-weight:600;display:flex;align-items:baseline;gap:6px}
+.st:before{content:'✓';font-weight:700}
+.st.problem{color:var(--warn)}
+.st.problem:before{content:'●';font-size:9px;position:relative;bottom:1px}
+.st.manual{color:var(--blue)}
+.money.dim{color:#7b8fa6}
+.pricebox{background:#163859;color:white;padding:19px 22px;justify-content:space-between;gap:8px}
+.pricebox strong{font-size:27px;font-weight:650;line-height:1.2;letter-spacing:-.4px}
+.pricebox small{color:#d6e5f7;display:block;margin-top:4px}
+#pagination{padding:10px 18px;justify-content:space-between;border-top:1px solid var(--line)}
+#pagination button{padding:7px 10px;font-size:13px}
+aside{padding:22px;position:sticky;top:15px}
+.meta{justify-content:space-between;color:var(--sub);font-size:13px;margin-bottom:15px;gap:5px}
+aside h2{margin-bottom:7px;overflow-wrap:anywhere}
+aside p{color:var(--sub);font-size:14px}
+.message{border-left:3px solid #d09140;background:#fff7e9;color:#784316;padding:11px 13px;margin:17px 0;font-size:14px;line-height:1.45}
+.message.good{border-color:#128767;color:#04533d;background:#ecf9f4}
+.choice{border:1px solid var(--line);border-radius:9px;padding:12px;margin:10px 0;display:block;overflow-wrap:anywhere;cursor:pointer}
+.choice.selected{border-color:var(--blue);background:#f4f8ff;box-shadow:0 0 0 1px var(--blue)}
+.choice.blocked{cursor:default;border-style:dashed}
+.choice .flex{gap:8px;flex-wrap:nowrap;align-items:baseline}
+.choice input{margin:0;accent-color:var(--blue);height:16px;width:16px;flex-shrink:0;position:relative;top:2px}
+.choice b,.choice span{font-size:14px}
+.choice .sum{margin-left:auto;white-space:nowrap;font-weight:650}
+.choice .small{margin-top:5px;line-height:1.45}
+.wide{width:100%;margin-top:7px}
+aside .footer{border-top:1px solid var(--line);margin-top:18px;padding-top:10px;justify-content:space-between;gap:8px}
+#bottom{justify-content:space-between;align-items:baseline;margin:20px 0 42px;color:var(--sub);font-size:13px}
+#bottom p{max-width:790px}
+.empty{padding:35px 20px;color:var(--sub)}
+dialog{width:min(550px,calc(100% - 28px));padding:24px;color:var(--ink);box-shadow:0 18px 70px #112c4e24;max-height:92dvh}
+dialog::backdrop{background:#142f4d65}
+dialog h2{margin-right:26px;margin-bottom:13px}dialog .x{position:absolute;right:13px;top:11px;font-size:22px;padding:3px 10px;color:var(--sub);border:0}
+dialog p{margin:8px 0}
+dialog label{font-weight:600;margin-top:15px;display:block}
+dialog input{width:100%;margin:7px 0 3px;padding:12px;border:1px dashed #9baec3;background:#f8fbff;border-radius:8px}
+textarea{width:100%;color:var(--ink);font:inherit;line-height:1.55;border:1px solid var(--line);border-radius:7px;resize:vertical;padding:12px;min-height:205px;margin:5px 0}
+dialog .tool{margin-top:16px;justify-content:flex-end}
+[hidden]{display:none!important}.err{color:#aa330b;font-size:14px}.success{color:var(--ok);font-size:14px}
+svg{flex:none}#printSheet{display:none}
+@media(min-width:1350px){.listgrid{grid-template-columns:minmax(0,1fr) 13% 25% 16%}.row{font-size:15px}.st{font-size:14px}}
+@media(max-width:1100px){.workspace{grid-template-columns:minmax(0,1.8fr) minmax(310px,1fr);gap:14px}main,header>div{padding-inline:20px}.listgrid{grid-template-columns:1fr 16% 23% 17%}.row{font-size:13.5px;padding-right:12px;padding-left:9px}.headrow{padding-inline:12px}.tabs{gap:14px;padding:0 13px}aside{padding:17px}.st{font-size:12px}button{font-size:14px}.tabs button{font-size:13px}}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}aside{position:static}.entry{margin:22px 0 18px}.row{padding:11px 15px;min-height:60px}.listgrid{grid-template-columns:1fr 14% 25% 15%}.st{font-size:13px}.headrow{padding-inline:18px}.headrow .right{text-align:right}.tabs{gap:25px;padding:0 18px}.tabs button{font-size:14px}#inspect{scroll-margin:10px}.mobileReturn{display:inline-flex}}
+@media(min-width:901px){.mobileReturn{display:none}}
+@media(max-width:570px){main,header>div{padding-inline:12px}header>div{min-height:60px;gap:5px}.brand{font-size:17px}.inset{font-size:12px;line-height:1.25;max-width:130px;text-align:right}.entry h1{font-size:27px}.entry p{font-size:14px}.tool{gap:7px}.entry .tool{width:100%}.entry .tool button{flex:1;padding:10px;font-size:13.5px}.tabs{padding:0 11px;gap:8px;justify-content:space-between}.tabs button{gap:4px;font-size:12.5px;white-space:normal}.tabs b{padding:2px 4px}.headrow{display:none}.row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'name amount' 'status money';gap:6px 10px;padding:13px 12px 13px 10px}.row>span:nth-child(1){grid-area:name}.row>span:nth-child(2){grid-area:amount;text-align:right}.row>span:nth-child(3){grid-area:status}.row>span:nth-child(4){grid-area:money}.row .name{font-size:14px}.row small{font-size:12px}.row .st{font-size:12px}.pricebox{padding:16px}.pricebox strong{font-size:23px}.pricebox small{font-size:12px}aside h2{font-size:21px}#bottom{margin-bottom:24px}.choice .flex{flex-wrap:wrap}dialog{padding:18px}}
+@media print{body{background:white;font:11pt/1.4 Arial,sans-serif;color:#142f4d}header,main,dialog{display:none!important}#printSheet{display:block}#printSheet h1{font-size:21pt}#printSheet p{margin:12pt 0}#printSheet table{width:100%;border-collapse:collapse;font-size:10pt}#printSheet td,#printSheet th{padding:7pt 5pt;border-bottom:1px solid #b5c3cb;text-align:right;vertical-align:top}#printSheet tr{break-inside:avoid}#printSheet td:nth-child(-n+2),#printSheet th:nth-child(-n+2){text-align:left;overflow-wrap:anywhere}#printSheet h2{margin-top:15pt;text-align:right}@page{margin:17mm 13mm;size:A4}}
+</style></head>
+<body>
+<header><div>
+<div class="brand flex"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 3h16v16H3z" fill="none" stroke="#2256c2" stroke-width="4"/><path d="M11 11h16v16H11z" fill="none" stroke="#08715c" stroke-width="4"/></svg>Сверка</div>
+<span id="mode" class="inset"></span>
+<button id="new" hidden>Загрузить прайс и заявку</button>
+</div></header>
+<main>
+<section class="entry"><div><h1 id="title">Заявка на освещение</h1><p id="subtitle"></p></div>
+<div class="tool"><button id="ask">Вопросы по заявке</button>
+<button class="primary" id="export"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 1v11m-5-5 5 5 5-5M2 12v5h16v-5"/></svg>Скачать КП</button></div>
+</section>
+<div class="workspace">
+<section class="sheet" aria-label="Состав заявки" id="sheet">
+<div class="tabs" role="group" aria-label="Отбор позиций">
+<button data-filter="all" aria-pressed="true">Все <b id="cAll"></b></button>
+<button data-filter="pending" aria-pressed="false">Проверить <b id="cPend"></b></button>
+<button data-filter="ready" aria-pressed="false">В расчёте <b id="cReady"></b></button>
+</div>
+<div class="listgrid headrow"><span>Позиция</span><span>Заказано</span><span>Проверка</span><span class="right">Сумма</span></div>
+<div id="items"></div>
+<div id="pagination" class="flex" hidden><button id="prev">Назад</button><small id="page"></small><button id="next">Дальше</button></div>
+<div class="pricebox" aria-live="polite"><div><b>Сумма предложения</b><small id="included"></small></div><strong id="grand"></strong></div>
+</section>
+<aside aria-label="Проверка позиции" id="inspect" tabindex="-1"></aside>
+</div>
+<div id="bottom" class="flex"><p id="hint"></p><button id="reset" class="link">Сбросить изменения</button></div>
+</main>
+<dialog id="questions"><button class="x" aria-label="Закрыть" data-close>×</button><h2>Вопросы по заявке</h2><p class="small">Можно отредактировать и скопировать. Автоматической отправки нет.</p><textarea id="letter" aria-label="Текст уточнений" rows="9"></textarea><div class="tool"><span id="copyStatus" aria-live="polite" class="small"></span><button id="copy" class="primary">Скопировать текст</button></div></dialog>
+<dialog id="download"><button class="x" aria-label="Закрыть" data-close>×</button><h2>Черновик предложения</h2><p id="exportInfo"></p><p class="small">В расчёт попадут только подтверждённые позиции. Отдельно можно сохранить протокол со всеми строками.</p><div class="tool"><button id="saveCSV">Скачать CSV</button><button id="print" class="primary">Печать / PDF</button></div><div class="tool"><button class="link" id="saveJSON">Протокол JSON</button></div></dialog>
+<dialog id="upload"><button class="x" data-close aria-label="Закрыть">×</button><h2>Новая сверка</h2><p class="small">Один видимый лист со значениями в каждом файле. Артикулы должны быть текстом. Поддерживаются XLSX, CSV и TSV до 12 МБ.</p>
+<p class="small"><strong>Формат чисел.</strong> Запятая и точка обозначают дробную часть. Запись 1,000 означает единицу. Тысячу записывайте как 1000 или 1 000.</p>
+<label>Прайс с остатками<input id="catalog" type="file" accept=".csv,.tsv,.xlsx"></label><a href="/catalog.csv" download class="small">Скачать пример прайса</a>
+<label>Заявка или письмо с одной таблицей<input id="order" type="file" accept=".csv,.tsv,.xlsx,.eml"></label><a href="/order.csv" download class="small">Скачать пример заявки</a>
+<p class="err" role="alert" id="warn"></p><p class="small">После новой сверки прежние ручные решения исчезнут. Файлы обрабатываются на этом компьютере.</p><div class="tool"><button class="primary" id="submitFiles">Сверить</button></div></dialog>
+<dialog id="clear"><button class="x" data-close aria-label="Закрыть">×</button><h2>Вернуться к исходному расчёту?</h2><p>Все ручные решения в этой заявке будут сброшены.</p><div class="tool"><button data-close>Отмена</button><button class="primary" id="resetYes">Сбросить</button></div></dialog>
+<section id="printSheet"></section>
+<script type="application/json" id="payload">__DATA_JSON__</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=p=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',minimumFractionDigits:p%100?2:0,maximumFractionDigits:2}).format(p/100);
+const fmt=x=>String(x??'').replace('.',',');
+const nfmt=x=>x.toLocaleString('ru-RU');
+const multiline=lines=>lines.filter(Boolean).join('\n');
+const PAGE=20;
+const exactTotal=(p,q)=>{let [a,b='']=String(q).split('.');const thousandths=BigInt(a)*1000n+BigInt(b.padEnd(3,'0'));return Number((BigInt(p)*thousandths+500n)/1000n)};
+let data,rows,active,filter,shown,page,manual;
+function load(input){
+ data=input; rows=data.lines;active=rows.findIndex(r=>r.issues.length);if(active<0)active=0;
+ manual=new Map();filter='all';page=Math.floor(active/PAGE);
+ el('title').textContent=data.demo?'Заявка на освещение':'Сверка заявки с прайсом';
+ el('mode').textContent=data.demo?'Демо на вымышленных данных':'Локальная сверка';
+ el('new').hidden=!data.local;
+ el('subtitle').textContent=data.demo?'Выберите строку, чтобы проверить цену или уточнить товар.':'В прайсе товаров — '+nfmt(data.catalog_size)+'. Выберите позицию для проверки.';
+ el('hint').textContent='Расчёт в рублях по ценам прайса. Строки без подтверждения исключены из суммы. Изменения хранятся до закрытия страницы.';
+ render();
+}
+function picked(i){let r=rows[i];let key=manual.has(i)?manual.get(i):r.selected;return r.options.find(p=>p.sku===key)||null;}
+function desc(r){return r.request.name||r.options[0]?.name||r.request.sku||'Без названия'}
+function lineQty(r){return [fmt(r.qty??r.request.qty),r.unit||r.request.unit].filter(Boolean).join(' ')||'—'}
+function amount(i){let p=picked(i);return p?exactTotal(p.price,rows[i].qty):null}
+function summary(){let ready=0,total=0;rows.forEach((r,i)=>{if(picked(i)){ready++;total+=amount(i)}});return {total,ready,pending:rows.length-ready}}
+function wanted(p,i){let used=0;rows.forEach((r,j)=>{if(i!==j&&picked(j)?.sku===p.sku)used+=Math.round(1000*Number(r.qty))});return (Math.round(Number(p.stock)*1000)-used)/1000}
+function reason(r,i){
+ if(picked(i))return manual.has(i)?'Подтверждено':r.method==='sku'?'Артикул':'Название';
+ if(manual.has(i))return 'Отложено';
+ return ({stock:'Мало на складе',unit:'Единицы',unknown_sku:'Нет артикула',ambiguous:'Есть варианты',combined:'Общий остаток',conflict:'Расхождение',qty:'Количество'})[r.issues[0]]||r.reasons[0]||'Уточнить';
+}
+function render(){
+ let {total,ready,pending}=summary();
+ el('cAll').textContent=nfmt(rows.length);el('cPend').textContent=nfmt(pending);el('cReady').textContent=nfmt(ready);
+ el('grand').textContent=money(total);el('included').textContent='В расчёте '+ready+' из '+rows.length;
+ el('ask').disabled=!pending;el('reset').disabled=manual.size===0;
+ document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));
+ shown=rows.map((r,i)=>i).filter(i=>filter==='all'||(filter==='ready')===Boolean(picked(i)));
+ page=Math.max(0,Math.min(page,Math.ceil(shown.length/PAGE)-1));const current=shown.slice(page*PAGE,page*PAGE+PAGE);
+ if(!current.includes(active)) active=current[0]??-1;
+ el('items').innerHTML=current.map(i=>{
+ let r=rows[i],p=picked(i),t=amount(i);
+ let label=p?.sku||r.request.sku||'Без артикула';
+ return '<button class="row listgrid" aria-current="'+(active===i)+'" data-pos="'+i+'"><span><span class="name">'+esc(desc(r))+'</span><small>'+esc(label)+'</small></span><span>'+esc(lineQty(r))+'</span><span class="st '+(!p?'problem':manual.has(i)?'manual':'')+'">'+esc(reason(r,i))+'</span><span class="money'+(t===null?' dim':'')+'">'+(t===null?'—':money(t))+'</span></button>'
+ }).join('')||'<div class="empty">'+(filter==='ready'?'Пока ни одна позиция не подтверждена.':'Все позиции проверены.')+'</div>';
+ el('pagination').hidden=shown.length<=PAGE;el('prev').disabled=page===0;el('next').disabled=(page+1)*PAGE>=shown.length;
+ el('page').textContent=(page*PAGE+1)+'–'+(page*PAGE+current.length)+' из '+shown.length;
+ draw();
+}
+function explain(r,i){
+ let p=picked(i),orig=r.options[0];
+ if(p)return (manual.has(i)?'Товар подтверждён вручную. ':r.method==='sku'?'Артикул совпал с прайсом. ':'Есть единственное точное совпадение по названию. ')+lineQty(r)+' × '+money(p.price)+' = '+money(amount(i))+'.';
+ if(manual.has(i))return 'Позиция вручную исключена из расчёта.';
+ if(data.demo&&i===2)return 'В заявке не указана цветовая температура. В прайсе два варианта. Выберите один после уточнения у покупателя.';
+ const msgs={
+  ambiguous:'Подходит несколько товаров. Уточните конкретный артикул.',
+  qty:'Проверьте количество в заявке. Для штучного товара нужно целое число.',
+  unit_unknown:'Единица измерения не распознана. Уточните её в заявке.',
+  unit:'В заявке указано «'+(r.request.unit||'—')+'», а в прайсе «'+(orig?.unit||'—')+'». Нужен коэффициент пересчёта.',
+  stock:'Остатка не хватает для поставки всей партии.',
+  combined:'Суммарный заказ по артикулу превышает остаток. Согласуйте объём поставки.',
+  duplicate:'Эта строка может повторять другую. Уточните, нужны ли обе партии.',
+  missing:'Попросите название или артикул товара.',
+  conflict:'Артикул найден, но название отличается. Подтвердите товар у заказчика.',
+  approx:'Нашлось похожее название. Подтвердите артикул у заказчика.',
+  unknown:'Совпадений нет. Попросите артикул или ссылку на товар.',
+  unknown_sku:'Этого кода нет в прайсе. Уточните артикул или попросите ссылку.'
+ };
+ return r.issues.map(x=>msgs[x]||'Проверьте данные.').join(' ');
+}
+function draw(){
+ const side=el('inspect'),i=active,r=rows[i];if(!r){side.innerHTML='<h2>Проверка позиции</h2><p style="margin-top:12px">Выберите другой фильтр.</p>';return;}
+ const p=picked(i),m=manual.has(i),suggest=!p&&!m&&r.options.length>0;
+ const options=r.options.map((q,j)=>{
+ let available=wanted(q,i);
+ let can=suggest&&r.qty&&r.unit===q.unit&&Number(r.qty)<=available;
+ let attr=can?'<input type="radio" name="candidate" value="'+j+'" aria-label="Выбрать '+esc(q.sku)+'">':'';
+ let line='<div class="flex">'+attr+'<b>'+esc(q.sku)+'</b><span class="sum">'+money(q.price)+' / '+esc(q.unit)+'</span></div>';
+ line+='<div class="small">'+esc(q.name)+'</div><div class="small">Доступно '+esc(fmt(available))+' '+esc(q.unit)+' · Строка прайса '+q.source+'</div>';
+ return '<label class="choice '+(p?.sku===q.sku?'selected':can?'':'blocked')+'">'+line+'</label>';
+ }).join('');
+ let canSelect=options.includes('name="candidate"');
+ side.innerHTML='<div class="meta flex"><span>Позиция '+(i+1)+' из '+rows.length+'</span><span class="st '+(!p?'problem':m?'manual':'')+'">'+esc(reason(r,i))+'</span></div><h2>'+esc(desc(r))+'</h2><p>Заказано '+esc(lineQty(r))+(r.request.sku?' · '+esc(r.request.sku):'')+'</p>'+
+ '<div class="message '+(p?'good':'')+'">'+esc(explain(r,i))+'</div>'+
+ (options?'<h3>'+(p?'Данные прайса':r.options.length===1?'Строка прайса':'Варианты в прайсе')+'</h3>'+options:'')+
+ (canSelect?'<button id="apply" class="primary wide" disabled>Подтвердить выбор</button>':'')+
+ (p||m?'<button id="undo" class="wide">'+(m?'Вернуть исходное решение':'Исключить из расчёта')+'</button>':'')+
+ (!p&&!canSelect&&!m?'<button id="request" class="wide">Составить вопросы</button>':'')+
+ '<div class="footer flex"><button class="link mobileReturn" id="return">К списку</button><button class="link" id="jump">К следующей спорной строке</button></div>';
+ const targets=rows.filter((x,j)=>j!==i&&!picked(j));el('jump').hidden=!targets.length;
+ if(!targets.length&&matchMedia('(min-width:901px)').matches)side.querySelector('.footer').hidden=true;
+ side.querySelectorAll('input[name=candidate]').forEach(input=>input.onchange=()=>{
+   side.querySelectorAll('label.choice').forEach(l=>l.classList.toggle('selected',!!l.querySelector('input:checked')));
+   el('apply').disabled=false;
+   el('apply').textContent='Подтвердить на '+money(exactTotal(r.options[+input.value].price,r.qty));
+ });
+ if(canSelect)el('apply').onclick=()=>{
+   let item=side.querySelector('input:checked');if(!item)return;
+   let q=r.options[Number(item.value)];if(!r.qty||r.unit!==q.unit||Number(r.qty)>wanted(q,i))return;
+   manual.set(i,q.sku);render();
+ };
+ if(el('undo'))el('undo').onclick=()=>{
+   if(m){
+     manual.delete(i);
+     let restored=picked(i);
+     if(restored&&wanted(restored,i)<Number(r.qty)){
+       manual.set(i,null);alert('Уже выбран другой заказ на этот остаток. Сначала отмените его.');return;
+     }
+   }else manual.set(i,null);
+   render();
+ };
+ if(el('request'))el('request').onclick=()=>el('ask').click();
+ el('return').onclick=()=>el('sheet').scrollIntoView({block:'start'});
+ el('jump').onclick=()=>{
+   let j=(i+1)%rows.length;while(j!==i&&picked(j))j=(j+1)%rows.length;
+   if(filter==='ready')filter='all';active=j;
+   page=Math.floor(rows.map((r,n)=>n).filter(n=>filter==='all'||!picked(n)).indexOf(j)/PAGE);render();
+   if(matchMedia('(min-width:901px)').matches)document.querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'});
+ };
+}
+function questions(){
+ return rows.map((r,i)=>{
+   if(picked(i))return '';
+   const p=r.options[0];
+   let label=r.request.sku||r.request.name||'строка '+(i+1);
+   if(data.demo&&i===2)return 'Лента COB, 30 м. Нужен тёплый свет 3000 К или нейтральный 4000 К?';
+   if(data.demo&&i===4)return 'Профиль PR-200. Есть 12 штук из 15. Подойдёт поставка частями?';
+   if(data.demo&&i===5)return 'Клеммы KL-005. Вам нужно всего 50 отдельных клемм? В прайсе они идут упаковками.';
+   if(data.demo&&i===7)return 'Датчик ZZ-900. Такого кода нет в прайсе. Пришлите, пожалуйста, ссылку или уточните артикул.';
+   const ask={ambiguous:'Какой артикул нужен?',qty:'Сколько нужно заказать?',unit_unknown:'В каких единицах указано количество?',unit:'Вы указали «'+r.request.unit+'». Подскажите, какое количество нужно в единицах «'+p?.unit+'»?',stock:'Подойдёт поставка частями?',combined:'Сколько всего единиц требуется? Остатка на все строки сейчас не хватает.',duplicate:'Позиция повторяется. Нужны обе партии?',conflict:'Проверьте, пожалуйста, название и артикул.',unknown_sku:'Уточните, пожалуйста, код или пришлите ссылку на товар.',approx:'Подойдёт артикул '+p?.sku+'?',missing:'Как называется товар?'};
+   return label+' ('+lineQty(r)+'). '+(manual.has(i)?'Эту позицию оставляем в заказе?':ask[r.issues[0]]||'Пришлите, пожалуйста, артикул или ссылку.');
+ }).filter(Boolean).map((s,i)=>i+1+'. '+s);
+}
+function checked(){return rows.map((r,i)=>{
+ let p=picked(i);if(!p)return null;
+ return [p.sku,p.name,fmt(r.qty),p.unit,(p.price/100).toFixed(2).replace('.',','),(amount(i)/100).toFixed(2).replace('.',',')]
+}).filter(Boolean)}
+function save(data,type,name){const blob=new Blob([data],{type});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000)}
+const heads=['Артикул','Наименование','Кол-во','Ед.','Цена, ₽','Сумма, ₽'];
+function field(value){let s=String(value);if(/^[\s]*[-+=@\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';}
+document.querySelectorAll('[data-close]').forEach(x=>x.onclick=()=>x.closest('dialog').close());
+document.querySelectorAll('[data-filter]').forEach(btn=>btn.onclick=()=>{filter=btn.dataset.filter;page=0;render()});
+el('items').onclick=e=>{
+ let b=e.target.closest('[data-pos]');if(!b)return;
+ active=Number(b.dataset.pos);render();
+ if(matchMedia('(max-width:900px)').matches)el('inspect').scrollIntoView({block:'start'});
+ else document.querySelector('[aria-current=true]')?.focus({preventScroll:true});
+};
+el('prev').onclick=()=>{--page;render();el('sheet').scrollIntoView({block:'start'})};
+el('next').onclick=()=>{++page;render();el('sheet').scrollIntoView({block:'start'})};
+el('reset').onclick=()=>el('clear').showModal();
+el('resetYes').onclick=()=>{el('clear').close();load(data)};
+el('ask').onclick=()=>{
+ el('letter').value='Здравствуйте! По заявке осталось уточнить несколько деталей.\n\n'+questions().join('\n\n')+'\n\nСпасибо!';
+ el('copyStatus').textContent='';el('questions').showModal();
+};
+el('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(el('letter').value);el('copyStatus').textContent='Скопировано'}
+ catch{el('letter').select();el('copyStatus').textContent='Текст выделен. Нажмите Ctrl+C.'}
+};
+el('export').onclick=()=>{
+ let s=summary();
+ el('exportInfo').textContent='Включено '+s.ready+' из '+rows.length+' на '+money(s.total)+'. Осталось проверить '+s.pending+'.';
+ el('saveCSV').disabled=el('print').disabled=!s.ready;
+ el('download').showModal();
+};
+el('saveCSV').onclick=()=>{
+ let s=summary();
+ let out=[heads,...checked(),['','Итого','','','',(s.total/100).toFixed(2).replace('.',',')]];
+ save('\uFEFF'+out.map(a=>a.map(field).join(';')).join('\r\n')+'\r\n','text/csv;charset=utf-8',data.demo?'demo-kp.csv':'draft-kp.csv');
+};
+el('saveJSON').onclick=()=>{
+ let reviews=rows.map((r,i)=>({line:r.line,decision:manual.has(i)?'manual':'initial',sku:picked(i)?.sku??null,total_kopeks:amount(i),source_line:picked(i)?.source??null}));
+ let s=summary();let result={initial:data,reviews,final_draft:{ready:s.ready,pending:s.pending,total_kopeks:s.total,currency:'RUB'}};
+ save(JSON.stringify(result,null,2),'application/json;charset=utf-8','verification-'+data.request_id.slice(0,8)+'.json');
+};
+function printSheet(){
+ let s=summary();
+ el('printSheet').innerHTML='<h1>Коммерческое предложение</h1><p>'+(data.demo?'Демонстрация на вымышленных данных. ':'')+'Черновик по подтверждённым позициям. В расчёте '+s.ready+' из '+rows.length+'.</p><table><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+checked().map(a=>'<tr>'+a.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table><h2>Итого '+money(s.total)+'</h2><p>Цены указаны в рублях по данным прайса. Статус наличия и условия поставки требуют подтверждения.</p>';
+}
+window.addEventListener('beforeprint',printSheet);
+el('print').onclick=()=>{el('download').close();printSheet();window.print()};
+el('new').onclick=()=>{el('warn').textContent='';el('upload').showModal()};
+async function inputFile(id){
+ const file=el(id).files[0];
+ if(!file)throw Error('Выберите прайс и заявку.');
+ if(file.size>12582912)throw Error('Файл больше 12 МБ.');
+ const u=new Uint8Array(await file.arrayBuffer());let s='';
+ for(let i=0;i<u.length;i+=16384)s+=String.fromCharCode(...u.subarray(i,i+16384));
+ return {filename:file.name,base64:btoa(s)}
+}
+el('submitFiles').onclick=async()=>{
+ el('warn').textContent='';el('submitFiles').disabled=true;
+ try{
+  const catalog=await inputFile('catalog'),order=await inputFile('order');
+  const res=await fetch('/v1/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({catalog,order})});
+  const result=await res.json();if(!res.ok)throw Error(result.error||'Не удалось выполнить сверку.');
+  if(!el('upload').open)return;
+  load(result);el('upload').close();el('catalog').value=el('order').value='';
+ }catch(err){el('warn').textContent=err.message==='Failed to fetch'?'Сервис остановлен. Запустите локальную сверку снова.':err.message}
+ finally{el('submitFiles').disabled=false}
+};
+load(JSON.parse(el('payload').textContent));
+</script>
+</body></html>
