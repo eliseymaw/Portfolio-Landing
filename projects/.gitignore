@@ -3,5 +3,7 @@
 !tide-and-fold/build/
 !floating-post/build/
 !shell-film/build/
+!dune/build/
+!cassis/build/
 *.blend1
 *.blend2
