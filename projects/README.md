@@ -39,8 +39,8 @@
 
 | Работа | Что посмотреть | Исходники |
 |---|---|---|
-| [Спальня Dune](dune/) | [Обивка изголовья и текстиль в тёплом освещении](dune/Dune.png) | [Сцена Blender](dune/build/Dune.blend) |
-| [Десерт Cassis](cassis/) | [Кадр для меню](cassis/Cassis.png) и [ролик с плавным повтором](cassis/Cassis.mp4) | [Сцена Blender](cassis/build/Cassis.blend) |
+| [Спальня Dune](dune/) | [Рассмотреть обивку изголовья и кант](https://eliseymaw.github.io/sayeli-portfolio/projects/dune/) | [Сцена Blender](dune/build/Dune.blend) |
+| [Десерт Cassis](cassis/) | [Запустить ролик в меню](https://eliseymaw.github.io/sayeli-portfolio/projects/cassis/) или [открыть кадр](cassis/Cassis.png) | [Сцена Blender](cassis/build/Cassis.blend) |
 | [Утро в детском саду](morning/) | [Три ракурса и две палитры](morning/Morning.pdf) | [Сцена Blender](morning/build/Morning.blend) |
 | [Tide & Fold](tide-and-fold/) | [Поверхности и рендеры двух скульптур](tide-and-fold/Tide-and-Fold.pdf) | [STEP, STL и 3DM](tide-and-fold/build/) |
 | [Shell 07](shell-film/) | [Ролик о ветровке, 8 секунд](shell-film/Shell-07.mp4) | [Предметная модель](shell-film/build/Shell-07.blend) |

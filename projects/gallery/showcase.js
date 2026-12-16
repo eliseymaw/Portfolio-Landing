@@ -48,7 +48,8 @@ let color = 'Flame', size = 'M', view = 'front';
 function updateShop() {
   const image = id('jacket');
   const next = 'shell-store/frontend/assets/' + color + '-' + view + '.png';
-  if (image.getAttribute('src') !== next) image.src = next;
+  image.dataset.src = next;
+  if (!image.closest('article').hidden && image.getAttribute('src') !== next) image.src = next;
   image.alt = colors[color] + ' ветровка Shell 07 ' + views[view];
   sizeButtons.forEach((b, i) => {
     const empty = !stock[color][i];
@@ -65,7 +66,6 @@ select('color', (value, button) => {
 });
 select('size', value => { size = value; updateShop(); });
 select('view', value => { view = value; updateShop(); });
-updateShop();
 
 const rates = {
   pine: {name: 'Pine Hollow', rate: 4200, tax: 380, fee: 240},
@@ -170,3 +170,4 @@ audio.onplay = audio.onpause = () => {
   toggleAudio.firstElementChild.textContent = audio.paused ? '▶' : 'Ⅱ';
 };
 openProject();
+updateShop();

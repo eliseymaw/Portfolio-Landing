@@ -1,0 +1,79 @@
+.dune { --accent: #774432 }
+.cassis { --accent: #16483f }
+.piece { max-width: 1792px; padding: 0 4.25% }
+.piece .mast { gap: clamp(22px,3vw,54px); min-height: clamp(84px,7vw,125px) }
+.piece .brand span { color: var(--accent) }
+.portfolio { margin-right: auto; font-size: 15px; color: var(--grey); text-decoration: none }
+.portfolio:hover { text-decoration: underline }
+.piece main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.94fr) minmax(0, 1fr);
+  column-gap: 5.3%; grid-template-rows: 1fr auto auto 1fr;
+  margin-top: 1.2vw; align-items: end;
+}
+.piece h1 { grid-row: 2; font-size: clamp(48px,4.6vw,82px); line-height: 1.02; letter-spacing: -.055em; font-weight: 610; margin: 0 0 .38em }
+.picture {
+  grid-area: 1/1/5/2; align-self: center; margin: 0; overflow: hidden; position: relative;
+  border-radius: 12px; background: var(--light);
+}
+.picture img, .picture video { width: 100%; height: auto; display: block }
+.picture img { transition: transform .6s cubic-bezier(.22,.7,.25,1) }
+.picture[data-detail="head"] img { transform: translate(-19%,16%) scale(2.33) }
+.picture[data-detail="edge"] img { transform: translate(-54%,-81%) scale(2.74) }
+.cover { position: absolute; inset: 0; width: 100%; height: 100% }
+.cover:focus-visible { outline: 4px solid white; outline-offset: -8px }
+.info { align-self: start; grid-row: 3 }
+.info p { font-size: clamp(17px,1.3vw,22px); line-height: 1.5; margin: 0 0 1.5em; color: var(--grey); max-width: 37ch }
+.detail-controls { display: flex; flex-wrap: wrap; gap: 8px }
+.detail-controls button, .play {
+  min-height: 46px; border: 1px solid var(--edge);
+  padding: 9px clamp(11px,1vw,18px); border-radius: 8px; font-size: 16px; font-weight: 540;
+}
+.detail-controls button:hover { border-color: var(--accent) }
+.detail-controls [aria-pressed=true], .play { color: white; background: var(--accent); border-color: var(--accent) }
+.play { display: inline-flex; gap: .75em; align-items: center; padding: 14px 22px; min-height: 54px; border-radius: 32px }
+.play::before { content: ''; width: 0; height: 0; border: 7px solid transparent; border-left: 11px solid white; border-right: 0 }
+.play.playing::before { box-sizing: border-box; width: 11px; height: 14px; border: solid white; border-width: 0 4px }
+.play:hover { background: var(--ink) }
+.info .caption { font-size: 15px; margin: 13px 0 16px; min-height: 3em }
+.cassis .caption { min-height: 0 }
+.original { display: block; width: fit-content; padding: 7px 0; font-size: 15px }
+.piece footer { margin-top: 38px; border-top: 1px solid var(--edge); justify-content: flex-start; align-items: baseline }
+.piece footer span { margin-right: auto }
+.piece footer a:last-child { display: none }
+@media (min-width: 901px) and (max-width: 1120px) {
+  .piece main { grid-template-columns: minmax(0,1.52fr) minmax(0,1fr); column-gap: 4% }
+  .piece h1 { font-size: 43px }
+  .info { padding-bottom: 0 }
+  .info .caption { margin-bottom: 10px }
+  .detail-controls button { font-size: 15px; padding-inline: 10px }
+}
+@media (max-width: 900px) {
+  .piece { max-width: 780px; padding: 0 5% }
+  .piece .mast { padding: 0; min-height: 78px; gap: 18px }
+  .piece main { grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto auto; align-items: start; margin-top: 12px }
+  .piece h1 { font-size: clamp(33px,8.35vw,55px); margin: 0 0 .44em; grid-row: 1 }
+  .picture { grid-area: 2/1/3/2 }
+  .info { grid-row: 3; display: flex; flex-direction: column; padding: 18px 0 0; align-items: flex-start }
+  .info p { max-width: 55ch; font-size: 16px; margin-bottom: 12px }
+  .detail-controls, .play { order: -2 }
+  .info .caption { order: -1; margin: 9px 0 17px; min-height: 0; font-size: 14px }
+  .detail-controls button { font-size: 15px; padding-inline: 15px }
+  .piece footer { margin-top: 22px; padding-top: 18px; flex-direction: column; gap: 12px }
+}
+@media (max-width: 560px) {
+  .piece .mast { min-height: 68px }
+  .portfolio { display: none }
+  .piece footer a:last-child { display: block }
+  .detail-controls { flex-wrap: nowrap; gap: 6px }
+  .detail-controls button { padding-inline: 11px; font-size: 15px }
+  .play { padding: 12px 20px; min-height: 48px }
+}
+@media (max-width: 365px) {
+  .detail-controls button { padding-inline: 8px; font-size: 14px }
+  .piece .contact { padding: 10px 12px }
+  .piece .mast { gap: 8px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .picture img { transition: none }
+}
