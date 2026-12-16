@@ -1,0 +1,12 @@
+{%- comment -%}
+  Render with {% render 'product-summary', item: product %}.
+  Define custom.product_summary as a single-line product metafield.
+  A missing value leaves the short summary out.
+{%- endcomment -%}
+{%- assign field = item.metafields.custom.product_summary -%}
+{%- if field.type == 'single_line_text_field' -%}
+  {%- assign summary = field.value | strip -%}
+  {%- if summary != blank -%}
+    <p class="product-summary">{{ summary | escape }}</p>
+  {%- endif -%}
+{%- endif -%}

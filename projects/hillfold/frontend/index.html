@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#183c34" />
+    <title>Hillfold · Stays in Uttarakhand</title>
+    <link rel="icon" href="/assets/hillfold.svg" />
+    <link rel="preload" href="/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/stays.css" />
+    <script defer src="/assets/stays.js"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <div class="identity"><img alt="" width="47" height="43" src="/assets/hillfold.svg" /> Hillfold</div>
+        <nav aria-label="Booking demo">
+          <button type="button" class="nav" data-page="explore" aria-current="page">Find a stay</button>
+          <button type="button" class="nav" data-page="requests">My requests<span id="count"></span></button>
+          <button type="button" class="nav" data-page="host">
+            <svg viewBox="0 0 24 24" class="ic">
+              <path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h1m4 0h1m-6 4h1m4 0h1m-4 7v-4h2v4" /></svg
+            >Host desk
+          </button>
+        </nav>
+        <div class="demotag"><b></b>Booking demo</div>
+      </div>
+    </header>
+    <main class="wrap" id="main" tabindex="-1">
+      <div id="error" hidden role="alert"></div>
+      <div id="app"><p class="loading">Checking rooms and rates…</p></div>
+      <div class="disclaimer">
+        <span>Demo only. Both properties are fictional. Images are AI illustrations.</span>
+        <span>Sample rates and taxes in INR. No payment or real reservation.</span>
+      </div>
+    </main>
+    <dialog id="dialog" aria-labelledby="modalHeading"><div id="modal"></div></dialog>
+    <div class="sr" id="updates" role="status" aria-live="polite"></div>
+  </body>
+</html>

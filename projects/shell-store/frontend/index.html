@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shell 07 · Field Studies</title>
+<link rel="stylesheet" href="/assets/store.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header><div class="shell">
+<div class="wordmark"><svg width="37" height="27" viewBox="0 0 42 27" aria-hidden="true"><path d="M1 26 15 1h8L9 26Zm12 0L27 1l14 25h-9l-5-10-6 10Z" fill="currentColor"/><path d="M35 0h6v6h-6Z" fill="#ed5a21"/></svg>FIELD STUDIES</div>
+<div class="demo"><i></i>Demo store</div>
+<nav aria-label="Store controls"><button id="manage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M4 12h2M4 18h10M17 6h3M10 12h10M18 18h2"/><circle cx="15" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg>Manage</button>
+<button id="bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 14H3L4 7ZM9 9V5a3 3 0 0 1 6 0v4"/></svg>Bag <b id="count">0</b></button></nav>
+</div></header>
+<main class="shell">
+<div class="bar breadcrumb"><div>Collection 01 <span>/</span> Outerwear <span>/</span> <b>Shell 07</b></div><div>Design study&nbsp; <b>07</b></div></div>
+<div class="layout">
+<section class="gallery" aria-label="Product gallery">
+<div class="plate"><span>07</span> <span id="viewname">Front view</span></div>
+<div class="photo"><img alt="Orange Shell 07 windbreaker, front" id="photo" width="1152" height="1152" src="/assets/Flame-front.png" fetchpriority="high"></div>
+<div class="pictures" id="pictures"></div>
+<button class="zoom" id="zoom" aria-label="Enlarge product view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10V5h5m4 0h5v5m0 4v5h-5m-4 0H5v-5"/></svg></button>
+</section>
+<section class="detail">
+<div class="kicker"><i></i> Windbreaker &nbsp;/&nbsp; Unisex</div>
+<div class="bar name"><h1>Shell 07</h1><p id="price">€149</p></div>
+<p class="intro">A roomy outer layer with a high collar, a foldaway hood and two angled zip pockets.</p>
+<div class="selector"><h2>Color <span id="colorname">Flame</span></h2>
+<div id="colors" class="swatches" role="group" aria-label="Choose a color"></div></div>
+<div class="selector"><div class="bar"><h2>Size</h2><button class="link" id="guide">Size guide</button></div><div id="sizes" role="group" aria-label="Choose a size"></div></div>
+<div class="bar stock"><span id="stock" role="status">Loading stock…</span><span id="variant"></span></div>
+<button id="add" class="primary bar" disabled><span>Add to bag</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 5l7 7-7 7"/></svg></button>
+<p class="fine">Practice checkout. No card or payment required.</p>
+<details><summary>Design details</summary><p>Elastic cuffs and a drawcord at the hem keep the silhouette close at both ends. The chest flap covers the front panel. Reflective strips sit on both sleeves.</p></details>
+<details><summary>About this sample</summary><p>This fictional product was modeled in Blender. Prices, sizes and stock are examples. Orders stay on this computer and disappear when the local server stops.</p></details>
+</section>
+</div>
+</main>
+<dialog id="panel" aria-labelledby="heading"><div class="panelbox">
+<div class="bar top"><h2 id="heading"></h2><button id="close" class="close" aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div id="pbody"></div>
+</div></dialog>
+<div id="alert" role="status" hidden></div>
+<script src="/assets/app.js"></script>
+</body></html>
