@@ -33,10 +33,12 @@
 Сохраните ZIP, распакуйте в отдельную папку, положите рядом с `overlay.ffconcat` свой ролик под именем `input.mp4` и выполните в этой папке команду с установленным FFmpeg. Выберите новое имя результата, если в папке уже есть `finished.mp4`.
 
 ```sh
-ffmpeg -i input.mp4 -f concat -i overlay.ffconcat -filter_complex "[0:v]scale=1080:1920:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,setsar=1[base];[base][1:v]overlay=eof_action=pass:repeatlast=0[out]" -map "[out]" -map "0:a?" -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart finished.mp4
+ffmpeg -i input.mp4 -f concat -i overlay.ffconcat undefined finished.mp4
 ```
 
-Команда вписывает кадр в вертикальный холст, накладывает прозрачные надписи и сохраняет звук, если он есть. На примере с Мальдивами проверены все 288 кадров слоя с титрами, включая паузу.
+Команда вписывает кадр в вертикальный холст и накладывает прозрачные надписи. Звук AAC копируется без повторного сжатия. Видео без звука тоже подойдёт. Если у исходника звуковая дорожка несовместима с MP4, замените `-c:a copy` на `-c:a aac -b:a 192k` и проверьте пики громкости после экспорта.
+
+На примере с Мальдивами проверены все 288 кадров слоя с титрами, включая паузу.
 
 ## Локальный запуск и проверка
 
