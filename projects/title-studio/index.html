@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; media-src 'self' blob:; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Титры для рилса · Студия Елисея</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="timing.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="../" aria-label="Все проекты Елисея"><svg viewBox="0 0 42 32" width="38" height="30" aria-hidden="true"><rect x="1" y="1" width="40" height="30" rx="8" fill="#183d45"/><path stroke="#baf0d9" stroke-width="3" stroke-linecap="round" d="M9 10h13m6 0h5M9 16h6m6 0h12M9 22h19"/></svg> Елисей</a>
+    <div class="sources">
+      <input hidden type="file" id="source" accept="video/*,.mp4,.mov,.webm">
+      <input hidden type="file" id="subtitle" accept=".srt,.json">
+      <button id="openSource" class="with-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11v14H4zM15 10l6-3v10l-6-3"/></svg>Открыть видео</button>
+      <button id="openCaptions">Импорт титров</button>
+    </div>
+  </header>
+  <main>
+    <section class="stage" aria-label="Предпросмотр видео">
+      <div class="screen" id="screen">
+        <video id="film" playsinline preload="auto" src="demo.mp4" aria-label="Видео с редактируемыми титрами"></video>
+        <canvas id="layer" width="1080" height="1920" aria-hidden="true"></canvas>
+        <div id="grid" hidden aria-hidden="true"></div>
+        <button type="button" class="stage-play" id="surface" aria-label="Воспроизвести видео"></button>
+      </div>
+      <div class="transport">
+        <button id="play" aria-label="Смотреть видео" title="Пуск и пауза"><svg aria-hidden="true" viewBox="0 0 24 24"><path id="playPath" d="M6 3l15 9-15 9Z" fill="currentColor" stroke="none"/></svg></button>
+        <div class="scrub">
+          <div id="strips" aria-hidden="true"></div>
+          <input type="range" min="0" max="287" step="1" value="0" id="progress" aria-label="Позиция в видео">
+        </div>
+        <button id="sound" aria-label="Выключить звук" title="Звук"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="waves" d="M16 8q5 4 0 8M19 5q8 7 0 14"/></svg></button>
+      </div>
+      <div class="stage-data">
+        <span id="current">00:00.00 / 00:11.52</span>
+        <label><input id="guides" type="checkbox">Поля кадра</label>
+      </div>
+    </section>
+    <section class="desk">
+      <div class="main-title"><h1>Титры для рилса</h1><button id="fresh" class="mini">Вернуть пример</button></div>
+      <p class="meta" id="info">Мальдивы · 25 кадров в секунду</p>
+      <div class="chooser">
+        <div class="row"><label for="cue" id="counter">Выбор фразы</label><button id="limits" title="Изменить время показа"></button></div>
+        <div class="switch">
+          <button id="prev" aria-label="Предыдущий титр"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg></button>
+          <select id="cue"></select>
+          <button id="next" aria-label="Следующий титр"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="row field-head">
+        <label for="copy">Текст на экране</label>
+        <button class="mini" id="undo">Отменить правку</button>
+      </div>
+      <textarea id="copy" rows="2" lang="ru" spellcheck="false" aria-describedby="hint"></textarea>
+      <div class="edit-time">
+        <button class="mini with-icon" id="split" title="Разделить по текущему кадру"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.2 8.2L20 20M8.2 15.8L20 4"/></svg><span id="splitTitle">Разделить здесь</span></button>
+        <button class="mini" id="merge">Склеить со следующей</button>
+      </div>
+      <fieldset id="styles">
+        <legend>Оформление</legend>
+        <div class="style-choices">
+          <button data-mode="hero" aria-pressed="false">Заголовок</button>
+          <button data-mode="line" aria-pressed="false">Реплика</button>
+          <button data-mode="note" aria-pressed="false">Акцент</button>
+        </div>
+      </fieldset>
+      <div class="position">
+        <label for="height">Высота</label>
+        <input type="range" min="10" max="84" step="1" id="height" value="66" aria-label="Положение от верхнего края">
+        <span id="percent"></span>
+      </div>
+      <p id="hint" role="status" aria-live="polite"></p>
+      <div class="exports">
+        <button id="bundle" class="primary with-icon" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Все титры в ZIP</button>
+        <button id="png" title="Текущая надпись на прозрачном фоне" disabled>PNG</button>
+        <button id="srt" title="Субтитры с временем показа" disabled>SRT</button>
+      </div>
+      <details>
+        <summary>Как сохранить и продолжить</summary>
+        <p>Откройте вертикальное видео. Введите свою фразу или импортируйте SRT. Чтобы разделить титр, остановите видео на нужном кадре и нажмите «Разделить здесь».</p>
+        <p>Нажмите на время справа от номера фразы, чтобы изменить её начало и конец или удалить. На пустом участке шкалы можно добавить фразу.</p>
+        <p>ZIP содержит прозрачные PNG размером 1080 × 1920, субтитры, список для FFmpeg и файл проекта <b>edit.json</b>. Чтобы продолжить, откройте исходное видео и импортируйте этот файл.</p>
+        <p>Ролик в архив не входит. Время округляется до ближайшего кадра при 25 кадрах в секунду. При перезагрузке несохранённые изменения пропадут.</p>
+      </details>
+      <p class="private">Выбранные файлы остаются в браузере. <a href="../lagon/">О ролике</a></p>
+    </section>
+  </main>
+  <dialog id="timing" aria-labelledby="timingName">
+    <h2 id="timingName">Время показа</h2>
+    <p>Укажите время в секундах. Один кадр длится 0,04 секунды.</p>
+    <form method="dialog" id="bounds">
+      <label>Начало<input required type="number" step="any" inputmode="decimal" id="begin"></label>
+      <label>Конец<input required type="number" step="any" inputmode="decimal" id="end"></label>
+      <p id="timingError" role="alert"></p>
+      <button id="remove" type="button" class="mini">Удалить фразу</button>
+      <button id="cancelTime" type="button">Отмена</button>
+      <button type="submit" class="primary">Готово</button>
+    </form>
+  </dialog>
+  <dialog id="replace" aria-labelledby="question">
+    <h2 id="question">Заменить текущие титры?</h2>
+    <p>Изменения пропадут. Если они нужны, сначала сохраните ZIP.</p>
+    <form method="dialog"><button value="cancel" autofocus>Вернуться</button><button class="primary" value="accept">Заменить</button></form>
+  </dialog>
+  <noscript>Чтобы менять надписи и сохранять файлы, включите JavaScript в браузере.</noscript>
+</body>
+</html>
