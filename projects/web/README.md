@@ -1,5 +1,7 @@
 # Магазин и бронирование на трёх экранах
 
+[Выбрать ветровку](https://eliseymaw.github.io/sayeli-portfolio/projects/#shop) · [Рассчитать проживание](https://eliseymaw.github.io/sayeli-portfolio/projects/#stay) · [Сравнить жильё в Кочи](https://eliseymaw.github.io/sayeli-portfolio/projects/kochi/Kochi.html)
+
 В этих примерах можно пройти весь путь от выбора до подтверждения. Товары и отели вымышлены. Оплата и бронирование работают только в локальной демонстрации.
 
 ## Shell 07

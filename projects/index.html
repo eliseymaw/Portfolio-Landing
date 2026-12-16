@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проекты Елисея · Sayeli</title>
+  <meta name="description" content="Выберите цвет и размер ветровки, рассчитайте проживание и проверьте смету. Примеры сайтов, 3D, видео и текстов Елисея.">
+  <meta name="theme-color" content="#f9fafc">
+  <meta property="og:title" content="Проекты Елисея · Sayeli">
+  <meta property="og:description" content="Выберите работу и попробуйте её в браузере.">
+  <meta property="og:image" content="https://eliseymaw.github.io/sayeli-portfolio/projects/web/example-1.png">
+  <link rel="icon" href="data:,">
+  <link rel="preload" as="font" type="font/ttf" href="gallery/onest.ttf" crossorigin>
+  <link rel="stylesheet" href="gallery/showcase.css">
+  <script defer src="gallery/showcase.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="../" aria-label="Sayeli, главная страница">Sayeli<span>.</span></a>
+    <nav aria-label="Примеры работ">
+      <a href="#shop" aria-current="page">Магазин</a>
+      <a href="#stay">Отели</a>
+      <a href="#quote">Смета</a>
+      <a href="#studio">3D</a>
+      <a href="#film">Видео</a>
+      <a href="#stories">Тексты и звук</a>
+    </nav>
+    <a class="contact" href="../#contact">Обсудить проект</a>
+  </header>
+  <main>
+    <noscript>Для интерактивных примеров включите JavaScript или <a href="https://github.com/eliseymaw/sayeli-portfolio/tree/main/projects">откройте каталог работ</a>.</noscript>
+    <article data-project="shop" aria-labelledby="shop-title">
+      <div class="exhibit">
+        <h1 id="shop-title">Одна ветровка.<br>15 вариантов.</h1>
+        <div class="body">
+          <p>Покупатель выбирает цвет и сразу видит, какие размеры есть в наличии. Попробуйте сменить цвет у размера XS.</p>
+          <div class="picker" role="group" aria-label="Цвет ветровки">
+            <button type="button" class="tone fire" data-color="Flame" aria-pressed="true" aria-label="Оранжевый"></button>
+            <button type="button" class="tone blue" data-color="Cobalt" aria-pressed="false" aria-label="Синий"></button>
+            <button type="button" class="tone ink" data-color="Jet" aria-pressed="false" aria-label="Графитовый"></button>
+            <span id="color-name">Оранжевый</span>
+          </div>
+          <div class="sizes" role="group" aria-label="Размер">
+            <button type="button" aria-pressed="false" data-size="XS">XS</button>
+            <button type="button" aria-pressed="false" data-size="S">S</button>
+            <button type="button" aria-pressed="true" data-size="M">M</button>
+            <button type="button" aria-pressed="false" data-size="L">L</button>
+            <button type="button" aria-pressed="false" data-size="XL">XL</button>
+          </div>
+          <output id="stock" class="small-output" aria-live="polite">В наличии 4 шт.</output>
+          <button type="button" class="watch" data-clip="shell-store/Shell-store.mp4" data-title="Как работает магазин Shell 07">Посмотреть магазин</button>
+        </div>
+        <figure class="frame jacket">
+          <img id="jacket" src="shell-store/frontend/assets/Flame-front.png" alt="Оранжевая ветровка Shell 07 спереди" width="1152" height="1152" fetchpriority="high">
+          <figcaption class="views" role="group" aria-label="Ракурс ветровки">
+            <button type="button" data-view="front" aria-pressed="true">Спереди</button>
+            <button type="button" data-view="side" aria-pressed="false">Сбоку</button>
+            <button type="button" data-view="rear" aria-pressed="false">Сзади</button>
+            <button type="button" data-view="detail" aria-pressed="false">Детали</button>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="more"><span>Shell 07</span><a href="web/Three-widths.pdf">Как выглядит на трёх экранах</a><button type="button" data-clip="shell-film/Shell-07.mp4" data-title="Ветровка Shell 07 в движении">Рекламный ролик</button><a href="https://github.com/eliseymaw/sayeli-portfolio/tree/main/projects/shell-store">Код магазина</a></div>
+    </article>
+    <article data-project="stay" aria-labelledby="stay-title" hidden>
+      <div class="exhibit">
+        <h1 id="stay-title">Сколько стоит<br>поездка?</h1>
+        <div class="body">
+          <p>Гость видит полную стоимость проживания до бронирования. Выберите дом и число ночей, чтобы сравнить итог с учётом сборов.</p>
+          <div class="choice" role="group" aria-label="Выберите отель">
+            <button type="button" data-hotel="pine" aria-pressed="true">Pine Hollow</button>
+            <button type="button" data-hotel="cedar" aria-pressed="false">Cedar Courtyard</button>
+          </div>
+          <div class="counter"><button type="button" id="less" aria-label="Убрать ночь">−</button><span id="nights">2 ночи</span><button type="button" id="more" aria-label="Добавить ночь">+</button></div>
+          <output class="bill" id="room-total" aria-live="polite">9 400 ₹</output>
+          <div id="breakdown" class="note">8 400 ₹ за номер и 1 000 ₹ сборов</div>
+          <button type="button" class="watch" data-clip="hillfold/Hillfold.mp4" data-title="Бронирование в Hillfold">Посмотреть бронирование</button>
+        </div>
+        <figure class="frame scenic"><img id="hotel" width="1440" height="1080" data-src="hillfold/frontend/assets/pine.webp" alt="Демонстрационный домик Pine Hollow в горах"></figure>
+      </div>
+      <div class="more"><span>Hillfold</span><a href="kochi/Kochi.html">Сравнить девять вариантов жилья в Кочи</a><a href="https://github.com/eliseymaw/sayeli-portfolio/tree/main/projects/hillfold">Код бронирования</a></div>
+    </article>
+    <article data-project="quote" aria-labelledby="quote-title" hidden>
+      <div class="exhibit">
+        <h1 id="quote-title">Почему в смете<br>нет цены?</h1>
+        <div class="body">
+          <p>В заказе 30 метров ленты. У поставщика две похожие модели с разной температурой света. Пока покупатель выбирает, в счёт попадают только согласованные товары.</p>
+          <div class="choice" role="group" aria-label="Выбор покупателя">
+            <button type="button" data-lamp="ask" aria-pressed="true">Уточнить</button>
+            <button type="button" data-lamp="warm" aria-pressed="false">3 000 К</button>
+            <button type="button" data-lamp="day" aria-pressed="false">4 000 К</button>
+          </div>
+          <a class="action" href="quote-check/Sverka.html">Проверить все 8 строк</a>
+        </div>
+        <div class="frame estimate">
+          <div class="receipt" aria-live="polite">
+            <div class="heading">Заказ на освещение</div>
+            <div class="line"><span>4 позиции</span><span>84 000 ₽</span></div>
+            <div class="line"><span id="lamp-name">Лента, 30 м</span><span id="lamp-total">Уточнить</span></div>
+            <div class="note" id="equation">Цена зависит от модели</div>
+            <output class="bill" id="quote-total">84 000 ₽</output>
+            <div id="pending" class="note">Ещё 4 строки требуют проверки</div>
+          </div>
+        </div>
+      </div>
+      <div class="more"><span>Сверка</span><button type="button" data-clip="quote-check/Sverka.mp4" data-title="Светодиодная лента в смете">Ролик за 19 секунд</button><a href="quote-check/pack-size.pdf">Штуки и упаковки</a><a href="quote-check/Sverka.xlsx">Пример Excel</a><a href="https://github.com/eliseymaw/sayeli-portfolio/tree/main/projects/quote-check">Исходники и тесты</a></div>
+    </article>
+    <article data-project="studio" aria-labelledby="studio-title" hidden>
+      <div class="exhibit">
+        <h1 id="studio-title">Один интерьер,<br>две палитры.</h1>
+        <div class="body">
+          <p>В зоне умывания для детского сада сравните мятную и абрикосовую плитку. На крупном плане видны стыки, древесина и фактура терраццо.</p>
+          <div class="choice" role="group" aria-label="Варианты интерьера">
+            <button type="button" data-shot="Room-Lagoon" aria-pressed="true">Мята</button>
+            <button type="button" data-shot="Front-Sunset" aria-pressed="false">Абрикос</button>
+            <button type="button" data-shot="Close-Lagoon" aria-pressed="false">Крупно</button>
+          </div>
+          <a class="action" href="morning/Morning.pdf">Открыть три вида в PDF</a>
+        </div>
+        <figure class="frame scenic"><img id="room" width="2000" height="1440" data-src="morning/build/catalogue-Room-Lagoon.png" alt="Зона умывания с мятной плиткой"></figure>
+      </div>
+      <div class="more"><span>Ещё в 3D</span><a href="tide-and-fold/Tide-and-Fold.pdf">Скульптуры Tide и Fold</a><a href="floating-post/Post-00.pdf">План игрового этажа</a><button type="button" data-clip="turn-and-call/Fossil.mp4" data-title="Turn and Call">Анимация модели</button><a href="https://github.com/eliseymaw/sayeli-portfolio/tree/main/projects/morning">Сцены интерьера</a></div>
+    </article>
+    <article data-project="film" aria-labelledby="film-title" hidden>
+      <div class="exhibit">
+        <h1 id="film-title">Как меняется<br>смета?</h1>
+        <div class="body">
+          <p>Заказчик выбирает светодиодную ленту. За 19 секунд запись экрана, голос и титры показывают, откуда в смете ещё 9 570 ₽.</p>
+          <div class="choice" role="group" aria-label="Выберите ролик">
+            <button type="button" data-video="quote" aria-pressed="true">Разбор сметы</button>
+            <button type="button" data-video="shell" aria-pressed="false">Реклама ветровки</button>
+          </div>
+          <button class="action" type="button" id="play-video">Смотреть ролик</button>
+        </div>
+        <div class="frame cinema"><video id="film-player" playsinline controls preload="metadata" data-src="quote-check/Sverka.mp4" aria-label="Объяснение на примере ленты" aria-describedby="film-text"></video></div>
+      </div>
+      <div class="more"><span>Монтаж</span><a id="film-text" href="quote-check/video/Sverka.srt">Субтитры SRT</a><a id="film-code" href="https://github.com/eliseymaw/sayeli-portfolio/tree/main/projects/quote-check/video">Проект ролика</a><a id="related-project" href="#quote">Проверить смету</a></div>
+    </article>
+    <article data-project="stories" aria-labelledby="stories-title" hidden>
+      <div class="exhibit">
+        <h1 id="stories-title">Сколько нот<br>вы услышите?</h1>
+        <div class="body">
+          <p>Поезд проезжает мимо, в вагоне играет музыкант. Сначала послушайте, как меняется звук, а затем сравните свой ответ с объяснением в сценарии.</p>
+          <audio id="audio" preload="none" data-src="one-note/Odna-nota.mp3" aria-label="Сколько нот сыграл музыкант?" controls></audio>
+          <a class="action" href="one-note/Odna-nota.pdf">Читать сценарий</a>
+        </div>
+        <div class="frame sound"><div id="wave" aria-hidden="true"></div><button type="button" id="audio-play" aria-label="Слушать выпуск"><span aria-hidden="true">▶</span></button></div>
+      </div>
+      <div class="more"><span>Ещё почитать</span><a href="writing/Mebel.pdf">Куда пропало полметра дивана?</a><a href="writing/Alpine-Floor-dva-primera.pdf">Как проверить счёт за пол</a><a href="ocr-check/OCR-and-the-wrong-lamp.pdf" lang="en">The wrong lamp</a></div>
+    </article>
+  </main>
+  <footer>
+    <span>Елисей. Демонстрационные проекты на вымышленных данных.</span>
+    <a href="https://github.com/eliseymaw/sayeli-portfolio/tree/main/projects">Все работы на GitHub</a>
+  </footer>
+  <dialog id="screen" aria-labelledby="screen-title">
+    <header><span id="screen-title">Демонстрация</span><button type="button" id="close-screen">Закрыть</button></header>
+    <video id="player" controls playsinline preload="none"></video>
+  </dialog>
+</body>
+</html>
