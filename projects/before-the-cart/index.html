@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Before the cart · A short film about Costco memberships · Sayeli</title>
+  <meta name="description" content="An 18-second business explainer with original 3D props, animated type and sound design. See where Costco's membership fees fit into its 2026 revenue.">
+  <link rel="canonical" href="https://eliseymaw.github.io/sayeli-portfolio/projects/before-the-cart/">
+  <meta property="og:url" content="https://eliseymaw.github.io/sayeli-portfolio/projects/before-the-cart/">
+  <meta property="og:type" content="video.other">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Before the cart · Costco memberships in 18 seconds">
+  <meta property="og:description" content="Watch a shopping cart turn into a story about revenue and renewals. An independent editorial sample.">
+  <meta property="og:image" content="https://eliseymaw.github.io/sayeli-portfolio/projects/before-the-cart/opening.jpg">
+  <meta property="og:image:alt" content="An illustrated red-handled shopping cart in a warehouse aisle">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:video" content="https://eliseymaw.github.io/sayeli-portfolio/projects/before-the-cart/Before-the-cart.mp4">
+  <meta property="og:video:type" content="video/mp4">
+  <meta property="og:video:width" content="1600">
+  <meta property="og:video:height" content="900">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="../gallery/onest.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="story.css">
+  <script defer src="story.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../../" aria-label="Sayeli home">Sayeli<span>.</span></a>
+    <nav><a href="../#film">More work</a><a href="../../#contact">Get in touch <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <section class="spread" aria-labelledby="title">
+      <div class="frame">
+        <video id="film" width="1600" height="900" controls playsinline preload="none" poster="opening.jpg" src="Before-the-cart.mp4" aria-label="Before the cart, an English-language video about Costco">
+          <track kind="captions" label="English" src="captions.vtt" srclang="en">
+        </video>
+        <button id="play" hidden aria-label="Play Before the cart with sound">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20 12z"/></svg>
+          <span id="verb">Play film</span><span class="time">0:18</span>
+        </button>
+      </div>
+      <div class="story">
+        <p class="label">Business film <span aria-hidden="true">/</span> Retail</p>
+        <h1 id="title">Before the cart</h1>
+        <p class="dek">How much of Costco’s revenue comes from the fee you pay to shop there?</p>
+        <div class="chapters" role="group" aria-label="Play a chapter" hidden>
+          <button data-frame="0"><span>00:00</span>The first purchase</button>
+          <button data-frame="111"><span>00:04</span>The receipt</button>
+          <button data-frame="265"><span>00:10</span>Share of revenue</button>
+          <button data-frame="329"><span>00:13</span>Who renews?</button>
+        </div>
+        <p role="status" id="status"></p>
+        <div class="links"><a id="direct" href="Before-the-cart.mp4">Open MP4</a><a id="download" href="captions.srt" download>Captions (SRT)</a></div>
+      </div>
+    </section>
+    <section class="notes" aria-label="Film notes">
+      <div>
+        <h2>Behind the edit</h2>
+        <p>I built the shopping cart and warehouse in Blender, then turned three lines from the annual filing into a receipt. I wrote the script, animated the type and mixed an original score with a synthesized narration.</p>
+        <details>
+          <summary>Read the transcript</summary>
+          <p>What does Costco sell before you even fill a cart? A membership. In fiscal 2026, membership fees brought in 5.9 billion dollars. That’s less than two percent of revenue. The worldwide renewal rate? Almost ninety percent.</p>
+        </details>
+      </div>
+      <div>
+        <h2>Check the numbers</h2>
+        <p>Costco reported $5.907 billion in membership fees on $303.154 billion in total revenue for fiscal 2026. That works out to 1.95%. Its worldwide membership renewal rate was 89.8% at year-end.</p>
+        <a href="https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm">Costco’s 2026 Form 10-K <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>Independent portfolio sample by Elisey</span>
+    <a href="https://github.com/eliseymaw/sayeli-portfolio/tree/main/projects/before-the-cart">Project files <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>
