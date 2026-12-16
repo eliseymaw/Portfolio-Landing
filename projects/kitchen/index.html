@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:;form-action 'none';base-uri 'none'">
+<title>Створка — расчёт прямой кухни</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6f0;color:#242f26;font:16px/1.35 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:transparent;border:0;padding:0;touch-action:manipulation}
+button:hover{filter:brightness(.94)}button:focus-visible,input:focus-visible{outline:3px solid #b9622e;outline-offset:3px}
+h1,h2,p{margin:0} header,main,footer{max-width:1280px;margin:auto;padding-inline:5%}
+header{display:flex;align-items:center;justify-content:space-between;padding-block:26px 30px}
+.word{display:flex;gap:8px;align-items:center;font:600 26px/1 Georgia,serif;letter-spacing:-.8px}
+.word svg{width:29px;height:30px}
+.headnote{color:#5d645b;font-size:13px}
+main{display:grid;grid-template-columns:1.36fr minmax(355px,1fr);align-items:stretch}
+.scene{display:flex;flex-direction:column;background:#eeeae0;padding:38px 36px 22px;gap:12px;border-radius:20px 0 0 20px;overflow:hidden}
+.eyebrow{letter-spacing:1.5px;font-weight:650;font-size:12px;color:#686d60;text-transform:uppercase}
+h1,h2{font:normal clamp(39px,4.35vw,62px)/1.12 Georgia,serif;letter-spacing:-1.9px}
+.scene small{font-size:13px;color:#60665e;display:flex;justify-content:space-between;align-items:center;column-gap:8px}
+#view{display:block;width:100%;margin:auto 0;overflow:visible}
+.choose{padding:38px clamp(26px,3vw,48px) 25px;background:#fffefa;border-radius:0 20px 20px 0}
+.row{display:flex;gap:14px;align-items:center;justify-content:space-between}
+.choose label,.ttl{font-weight:600;font-size:17px}
+.range{position:relative;margin:8px 0 16px}
+input[type=range]{width:100%;height:34px;background:transparent;padding:0;margin:0;cursor:pointer;appearance:none;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,#36533d var(--p),#e0e0d9 var(--p));border-radius:8px}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:23px;height:23px;border:3px solid #fffefb;border-radius:50%;background:#34553c;box-shadow:0 0 0 1px #34553c;transform:translateY(-9.5px)}
+input[type=range]::-moz-range-track{height:4px;background:#e0e0d9}
+input[type=range]::-moz-range-progress{height:4px;background:#36533d}
+input[type=range]::-moz-range-thumb{width:19px;height:19px;background:#34553c;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #34553c}
+.scale{font-size:13px;color:#687165}#len{font-size:20px;font-weight:650}
+.swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0 21px}
+.swatches button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border-radius:10px;border:1px solid #dcded6;font-size:14px}
+.swatches button[aria-pressed=true]{border:1.5px solid #345039;box-shadow:inset 0 0 0 .5px #345039;background:#f2f5ee}
+.swatches i{width:20px;height:20px;flex-shrink:0;background:var(--tone);border-radius:50%;box-shadow:inset 0 0 1px 1px #26371a18}
+.extra{display:flex;align-items:center;gap:11px;cursor:pointer;min-height:45px}
+.extra span{font-size:16px;font-weight:500;flex:1}
+.extra input{width:21px;height:21px;accent-color:#34553c;margin:0}
+.extra small{font-weight:400;font-size:14px;color:#56614f}
+.total{border-top:1px solid #d9dbd1;margin-top:18px;padding:22px 0 20px}
+.total .row{align-items:flex-end;gap:8px}.total .row span{color:#465341;font-size:14px;padding-bottom:5px}
+#amount{font-weight:600;letter-spacing:-1.25px;font-size:clamp(28px,2.7vw,39px);line-height:1.19;white-space:nowrap}
+#formula{font-size:13px;color:#696c64;margin-top:7px}.action{font-weight:600;color:white;background:#2e4834;border-radius:11px;width:100%;min-height:55px;display:flex;align-items:center;justify-content:space-between;padding:15px 20px;text-align:left}
+.action svg{width:24px;flex:0 0 auto}.hint{margin-top:13px;font-size:13px;text-align:center;color:#696e64}
+footer{padding-block:19px 34px;font-size:13px;color:#62675c}footer strong{color:#404c40}
+dialog{max-width:min(440px,93vw);padding:30px;border:0;border-radius:18px;background:#fffefa;color:#242f26;margin:auto}dialog::backdrop{background:#12271985}dialog h2{font-size:34px;letter-spacing:-.75px}dialog p{margin:14px 0;font-size:15px;color:#5a6456}
+dl{margin-block:18px}dl div{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #d9dbd1}dd{font-weight:600;margin:0;text-align:right}dialog .close{font-size:15px;display:block;min-height:42px;width:100%;margin-top:9px}
+@media(max-width:980px){header,main,footer{padding-inline:3.5%}.scene{padding:32px 22px 26px}.choose{padding:30px 24px 23px}.swatches button{font-size:13px}}
+@media(max-width:760px){header,main,footer{max-width:555px;padding-inline:4.15vw}header{padding-block:16px}.word{font-size:23px}.word svg{width:23px;height:25px}main{display:block}.scene{padding:15px 20px 10px;border-radius:16px 16px 0 0;gap:4px}h1{font-size:clamp(29px,7vw,38px);letter-spacing:-1px}.eyebrow{font-size:10px}.scene small{font-size:11.5px}#view{height:clamp(158px,48.5vw,251px)}.choose{padding:18px 20px 15px;border-radius:0 0 16px 16px}.choose label,.ttl{font-size:16px}#len{font-size:18px}.range{margin:3px 0 10px}.scale{font-size:12px}.swatches{gap:7px;margin:9px 0}.swatches button{gap:6px;min-height:45px}.swatches i{width:18px;height:18px}.extra span{font-size:15px}.extra small{font-size:13px}.total{padding:14px 0;margin-top:8px}.total .row span{padding-bottom:3px}.action{min-height:50px;padding:13px 15px}.hint{font-size:12px;margin-top:10px}footer{font-size:12px;padding-block:14px 25px}}
+@media(max-width:365px){.choose,.scene{padding-inline:14px}.swatches button{font-size:12px;gap:5px}.swatches i{width:16px;height:16px}.headnote{font-size:12px}.total .row span{font-size:13px}#amount{font-size:26px}.extra span{font-size:14px}dialog{padding:20px}}
+</style></head>
+<body>
+<header><div class="word"><svg viewBox="0 0 30 31" aria-hidden="true"><path fill="#37553c" d="M1 4h13v23H1zm15 0 13-4v31l-13-4z"/><path stroke="#eeeae0" stroke-width="1.85" d="M11 13v5m8-5v5"/></svg>Створка</div><div class="headnote">Демо · цены условные</div></header>
+<main>
+<section class="scene">
+<p class="eyebrow">01 &nbsp; / &nbsp; Планировка</p><h1>Прямая кухня</h1>
+<svg id="view" viewBox="0 0 600 355" role="img" aria-label="Прямая кухня с фасадами цвета шалфея"></svg>
+<small><span id="finish">Шалфей · матовые фасады</span><span>Эскиз</span></small>
+</section>
+<section class="choose" aria-label="Расчёт стоимости">
+<div class="row"><label for="width">Длина по стене</label><output id="len" for="width">3,0 м</output></div>
+<div class="range"><input id="width" type="range" min="24" max="42" step="1" value="30" aria-valuetext="3,0 м"><div class="row scale"><span>2,4 м</span><span>4,2 м</span></div></div>
+<p class="ttl" id="material">Фасады</p><div class="swatches" role="group" aria-labelledby="material">
+<button style="--tone:#8a9b82" type="button" aria-pressed="true"><i></i>Шалфей</button>
+<button style="--tone:#dbd0ba" type="button" aria-pressed="false"><i></i>Лён</button>
+<button style="--tone:#b46e52" type="button" aria-pressed="false"><i></i>Глина</button></div>
+<label class="extra"><input type="checkbox" id="high" checked><span>Верхние шкафы</span><small id="extra"></small></label>
+<div class="total" aria-live="polite"><div class="row"><span>Примерная цена</span><output id="amount"></output></div><p id="formula"></p></div>
+<button type="button" class="action" id="show">Посмотреть заявку<svg viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h19m-8-7 8 7-8 7"/></svg></button>
+<p class="hint">Можно проверить и изменить расчёт</p>
+</section></main>
+<footer><strong>В расчёт входят</strong> нижние шкафы, фасады и столешница. Верхний ряд по выбору. Техника, мойка, замер, доставка и монтаж оплачиваются отдельно.</footer>
+<dialog id="dialog" aria-labelledby="dlgtitle">
+<h2 id="dlgtitle">Заявка на кухню</h2>
+<p>Так мастер увидит выбранные параметры. В демоверсии заявка никуда не уходит.</p>
+<dl id="detail"></dl><button class="action" type="button" id="copy">Скопировать заявку</button>
+<button type="button" class="close" id="close">Изменить расчёт</button></dialog>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const tones=[['Шалфей','#9aaa90','#748a70','#53684f',28000],['Лён','#eee7d8','#cabb9f','#8f8067',25000],['Глина','#c58a6c','#a55e45','#764032',31000]];
+let tone=0,snapshot=[];
+const buttons=[...document.querySelectorAll('.swatches button')];
+const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
+const meters=d=>(d/10).toFixed(1).replace('.',',')+' м';
+function elevation(d,top){
+ const [name,light,base,shade]=tones[tone];
+ const n=Math.round(d/6),w=13.12*d,x=300-w/2,q=w/n,R=x+w,H='#2c352e';
+ const rect=(a,b,c,h,f,rx=0)=>'<rect x="'+a+'" y="'+b+'" width="'+c+'" height="'+h+'" rx="'+rx+'" fill="'+f+'"/>';
+ const path=(p,c,sw=1)=>'<path d="'+p+'" stroke="'+c+'" stroke-width="'+sw+'" fill="none" stroke-linecap="round"/>';
+ const pane=(a,b,c,h)=>rect(a+.82,b+.8,c-1.64,h-1.8,'url(#panel)',1.4)+rect(a+1.6,b+1.8,c-3.1,1,'#ffffff3b');
+ const pull=(a,b)=>rect(a-12,b,24,3.8,'#39362b88',1.8)+rect(a-12,b-1,24,2.4,'#dbbb82',1.2);
+ let svg='<defs><linearGradient id="panel" x1="0" x2=".35" y2="1"><stop stop-color="'+light+'"/><stop offset="1" stop-color="'+base+'"/></linearGradient><linearGradient id="oak" x1="0" x2="0" y2="1"><stop stop-color="#d9b786"/><stop offset="1" stop-color="#9f7249"/></linearGradient><linearGradient id="wall" x1="0" x2="0" y2="1"><stop stop-color="#dcd2bf"/><stop offset=".23" stop-color="#faf6e9"/><stop offset="1" stop-color="#faf7ec"/></linearGradient><filter id="shade" x="-25%" y="-25%" width="150%" height="160%"><feGaussianBlur stdDeviation="3.3"/></filter></defs>';
+ svg+='<g filter="url(#shade)" opacity=".21">'+rect(x-9,289,w+19,7,'#393027',4)+rect(x+5,184,w,103,'#574433')+'</g>';
+ svg+=rect(x,26,w,153,'url(#wall)')+rect(x+3,271,w-6,21,'#454034')+rect(x,183,w,97,shade);
+ for(let i=0;i<n;++i){
+  const a=x+i*q;
+  if(i===n-2){
+    svg+=rect(a+.8,184,q-1.6,95,'#2e302e',1)+rect(a+6,203,q-12,54,'#141914',3)+rect(a+7,205,q-14,4,'#b7b2a1',1)+rect(a+10,215,q-20,34,'#222823',2);
+    svg+=rect(a+9,191,6,6,'#a8a798',3)+rect(a+q-15,191,6,6,'#a8a798',3)+rect(a+q/2-9,192,18,3,'#0b130e',1)+rect(a+3,175,q-6,4,'#373d37',2);
+    svg+=path('M'+(a+9)+' 240l21-24m-16 30 26-30','#ffffff1a',2);
+  }else if(i===0||i===n-1){
+    for(let j=0;j<3;j++)svg+=pane(a,184+j*32,q,32)+pull(a+q/2,192+j*32);
+  }else svg+=pane(a,184,q,96)+pull(a+q/2,192);
+ }
+ svg+=rect(x-3,178,w+6,8,'url(#oak)',1.4)+rect(x-3,178,w+6,2,'#e3bf91',1);
+ const basin=x+q*1.5;
+ svg+=rect(basin-29,176,58,3.2,'#686d63',1.6)+path('M'+(basin-11)+' 176v-25a10 10 0 0 1 20 0v5','#46493d',4.4)+path('M'+(basin-10)+' 159h-8v-6','#646653',2.5);
+ const board=R-.67*q;
+ svg+=rect(board-10,144,24,34,'#b08762',6)+rect(board-2,135,8,14,'#b08762',4)+rect(board,138,4,4,'#ece6d8',2)+rect(board+6,153,19,25,'#d7c593',4);
+ const p=x+q*.5;
+ svg+='<g transform="translate('+p+' 155)">'+path('M0 5Q-4-10-12-17M0 5Q2-17 8-24M0 5Q-4-14-2-29M0 9Q13-11 17-11','#4b663c',1.8)+'<g fill="#4a693c"><ellipse cx="-15" cy="-19" rx="8" ry="3.5" transform="rotate(32 -15 -19)"/><ellipse cx="-3" cy="-29" rx="3.8" ry="8" transform="rotate(-25 -3 -29)"/><ellipse cx="9" cy="-22" rx="4" ry="8.5" transform="rotate(25 9 -22)"/><ellipse cx="15" cy="-8" rx="9" ry="4" transform="rotate(-26 15 -8)"/></g><path fill="#b66642" d="M-13 3h26L9 23H-9z"/>'+rect(-14,1,28,5,'#ce8964',1)+'</g>';
+ if(top){
+  svg+='<g filter="url(#shade)" opacity=".2">'+rect(x+4,30,w,79,'#503921')+'</g>'+rect(x,25,w,79,shade);
+  for(let i=0;i<n;i++){
+   let a=x+i*q;
+   if(i!==n-1)svg+=pane(a,25,q,79)+pull(a+.5*q,94);
+   else{
+    svg+=rect(a+1,26,q-2,77,'#8a6443')+rect(a+4,28,q-6,73,'#bc9166')+rect(a+2,61,q-4,4,'url(#oak)');
+    for(let j=0;j<4;j++)svg+=rect(a+11,54-j*4,q-22,5,'#fbf2da',2)+rect(a+12,57-j*4,q-24,1.3,'#bdac8f');
+    for(let j=0;j<2;j++)svg+=rect(a+9+j*(q/2-2),79,q/2-16,21,'#eee7ca',3)+rect(a+9+j*(q/2-2),77,q/2-16,4,'#6e735a',1);
+   }
+  }
+  svg+=rect(x,103,w,3,'#755b3e',1);
+ }else svg+=rect(x,26,w,78,'#f9f6ec')+rect(x,82,w,2,'#e6e1d3');
+ svg+=path('M'+(x-12)+' 293H'+(R+12),'#918575',1.3)+path('M'+x+' 306v18m0-9H254m92 0H'+R+'m0 9v-18','#766e5f',1.5);
+ svg+=path('M'+(x-3)+' 319l6-8M'+(R-3)+' 319l6-8','#635849',2.5)+'<text x="300" y="322" text-anchor="middle" fill="#343f32" font-family="Segoe UI, Arial,sans-serif" font-weight="550" font-size="24">'+meters(d)+'</text>';
+ by('view').innerHTML=svg;by('view').setAttribute('aria-label','Эскиз кухни '+meters(d)+', фасады «'+name+'», '+(top?'с верхними шкафами':'без верхних шкафов'));
+}
+function update(){
+ const d=+by('width').value,hi=by('high').checked,[name,,,shade,rate]=tones[tone];
+ const extra=d*800, sum=rate*d/10+(hi?extra:0);
+ by('width').style.setProperty('--p',(d-24)*100/18+'%');
+ by('width').setAttribute('aria-valuetext',meters(d));
+ by('len').textContent=meters(d);by('finish').textContent=name+' · матовые фасады';
+ by('extra').textContent='+ '+money(extra);
+ by('amount').textContent=money(sum);
+ by('formula').textContent=meters(d)+' × '+money(rate)+'/м'+(hi?' + '+money(extra):'');
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===tone)));
+ elevation(d,hi);
+ snapshot=[['Планировка','Прямая'],['Длина',meters(d)],['Фасады',name],['Верхние шкафы',hi?'Да':'Нет'],['Ориентир',money(sum)]];
+}
+by('width').oninput=by('high').onchange=update;
+buttons.forEach((b,i)=>b.onclick=()=>{tone=i;update()});
+by('show').onclick=()=>{by('detail').innerHTML=snapshot.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');by('copy').textContent='Скопировать заявку';by('dialog').showModal()};
+by('close').onclick=()=>by('dialog').close();
+by('copy').onclick=async()=>{const info='Пример заявки на кухню\n'+snapshot.map(row=>row.join(' — ')).join('\n')+'\nЦены условные.';try{await navigator.clipboard.writeText(info);by('copy').textContent='Заявка скопирована'}catch{let r=document.createRange();r.selectNodeContents(by('detail'));window.getSelection().removeAllRanges();window.getSelection().addRange(r);by('copy').textContent='Текст выделен для копирования'}};
+update();
+</script></body></html>
