@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Quote follow-up · event replay</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172240;--muted:#586782;--brand:#4641b4;--line:#dae0ea;--faint:#f5f7fb;--teal:#026958}
+body{margin:0;color:var(--ink);font:16px/1.45 'Segoe UI',system-ui,sans-serif;background:#f4f6fb;font-variant-numeric:tabular-nums}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header>div,main{max-width:1396px;padding:0 clamp(16px,4.2vw,64px);margin:auto}
+header>div,.bar,.inline,.flex,.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header>div,.bar{justify-content:space-between}
+header>div{min-height:64px;padding-block:12px}
+.brand{font-size:19px;font-weight:700;letter-spacing:-.4px}
+.brand svg{height:28px;width:28px}
+.offline{font-size:14px;color:var(--muted);font-weight:550;display:flex;align-items:center;gap:8px}
+.offline:before{content:'';height:8px;width:8px;border:2px solid #6d79a2;border-radius:50%}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,3vw,39px);line-height:1.2;font-weight:680;letter-spacing:-1.35px}
+h2{font-size:19px;letter-spacing:-.4px;line-height:1.3}
+h3{font-size:15px;letter-spacing:.1px}
+.intro{margin:26px 0 24px}
+.intro p{margin-top:5px;color:var(--muted)}
+button{cursor:pointer;font:inherit;border:1px solid #cdd4e4;border-radius:8px;background:#fff;padding:11px 16px;font-weight:600;color:#2f3d5a;line-height:1.3}
+button:hover{background:#eff2fc}
+button:focus-visible{outline:3px solid #257ba8;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+.primary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-width:247px;background:var(--brand);border-color:var(--brand);color:white}
+.primary:hover{background:#35309b}
+.primary svg{width:21px;height:21px}
+.tools .reset{padding-inline:13px}
+#examples{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 22px}
+#examples button{font-size:14.5px;line-height:1.4;padding:9px 16px;border-radius:22px}
+#examples [aria-pressed=true]{color:white;background:#202d52;border-color:#202d52}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:22px;align-items:stretch}
+.card{background:white;border:1px solid #d6deea;box-shadow:0 2px 6px #24316104;border-radius:15px;overflow:hidden}
+.card .title{padding:18px 22px;border-bottom:1px solid var(--line);min-height:66px}
+.small,small{font-size:14px;color:var(--muted)}
+.small b{color:#243554}
+#feed{margin:0;list-style:none;padding:0 22px}
+#feed li{display:grid;grid-template-columns:112px 26px 1fr auto;column-gap:13px;align-items:center;min-height:69px;position:relative;padding:11px 0;isolation:isolate}
+#feed li+li{border-top:1px solid #e8ebf3}
+#feed li.current:before{content:'';position:absolute;inset:0 -22px;background:#f3f5ff;z-index:-1;box-shadow:inset 4px 0 var(--brand)}
+.date{font-size:13px;line-height:1.25;color:var(--muted)}
+.date b{display:block;color:#304062;font-weight:600;font-size:15px;margin-top:3px}
+.icon{width:26px;height:26px;border-radius:50%;display:grid;place-items:center}
+.icon svg{width:15px;height:15px}
+.recorded,.open{background:#e8edfe;color:#393d9a}
+.dry_run,.safe{background:#dff5ee;color:var(--teal)}
+.stopped,.blocked{background:#ffeadf;color:#913b14}
+.duplicate,.ignored,.waiting{background:#edf0f7;color:#4f5c7d}
+.item b{font-size:16px;font-weight:620;letter-spacing:-.15px}
+.item span{display:block;font-size:14px;color:#516480;margin-top:2px;line-height:1.35}
+.item em{font-size:12px;font-style:normal;color:var(--muted);font-weight:450;margin-left:7px;letter-spacing:.3px}
+.tag{font-size:13px;line-height:1.2;padding:6px 9px;border-radius:6px;font-weight:620}
+aside{padding:21px 23px}
+.status{margin-bottom:20px}
+.status .tag{font-size:14px}
+.price{font-size:29px;font-weight:650;line-height:1.3;letter-spacing:-.7px;margin:3px 0}
+.note{min-height:84px;border-radius:9px;padding:12px 15px;margin:17px 0 21px}
+.note p{margin-top:3px;font-size:14px;line-height:1.35}
+.note strong{font-size:16px;font-weight:650}
+.schedule{list-style:none;margin:9px 0 0;padding:0}
+.schedule li{display:flex;align-items:center;gap:12px;min-height:49px;justify-content:space-between}
+.schedule li+li{border-top:1px solid #e9edf4}
+.schedule b{font-size:14px;font-weight:600}
+.schedule small{font-size:13px}
+.hold{color:var(--muted)}.danger{color:#a8491c}.done{color:#036653}.active{color:var(--brand)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 0;border-top:1px solid var(--line);padding-top:15px;gap:8px}
+.metrics b{display:block;font-size:24px;line-height:1.2}
+.metrics span{font-size:13px;color:var(--muted)}
+footer{margin:18px 0 28px;color:var(--muted);font-size:14px}
+footer button{border:0;background:transparent;padding:5px;color:var(--brand);font-size:14px}
+#progress{height:4px;background:#e8ecf5;overflow:hidden}
+#progress span{display:block;height:100%;background:#665cec}
+@media(min-width:1051px){article{min-height:502px}}
+@media(max-width:1180px){header>div,main{padding-inline:25px}.grid{gap:15px;grid-template-columns:1.5fr 1fr}#feed{padding-inline:14px}#feed li{grid-template-columns:83px 22px 1fr auto;column-gap:10px}.item span{font-size:13px}.item b{font-size:15px}.tag{font-size:12px}.date b{font-size:14px}aside{padding:19px 16px}.item em{display:none}.icon{width:22px;height:22px}.schedule li{gap:6px}.schedule small{font-size:12px}}
+@media(max-width:940px){.grid{grid-template-columns:1fr}.intro{gap:18px}.intro p{font-size:15px}.schedule small{font-size:14px}#examples{gap:6px}#examples button{padding:8px 12px}#feed li{grid-template-columns:98px 22px 1fr auto}.item b{font-size:16px}.item span{font-size:14px}}
+@media(max-width:600px){header>div,main{padding-inline:14px}header>div{gap:5px}.brand{font-size:18px}.offline{font-size:13px}.intro{margin:20px 0 14px}.tools{width:100%;gap:8px}.primary{flex:1;min-width:0;gap:4px}.primary,.tools .reset{padding:11px 10px;font-size:14px}#examples{margin-bottom:15px}#examples button{font-size:13px;padding:8px 10px}.item span{font-size:13px}.date b{font-size:13px}#feed li{grid-template-columns:69px 1fr;gap:5px 8px;padding:11px 0}.date{grid-row:1/3;align-self:start}.item{grid-row:1;grid-column:2}.icon{display:none}.tag{grid-row:2;grid-column:2;justify-self:start}.card .title{padding:14px 15px;gap:7px}h2{font-size:17px}.small{font-size:13px}.schedule small{font-size:12px}.metrics span{font-size:12px}.metrics b{font-size:22px}.status{gap:6px}.schedule li{flex-wrap:wrap;padding:6px 0}}
+</style>
+</head>
+<body>
+<header><div><div class="brand"><svg aria-hidden="true" viewBox="0 0 30 30" fill="none"><rect width="30" height="30" rx="8" fill="#4641b4"/><path d="M7 9h15l-4-4M23 20H8l4 4" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="15" r="1.5" fill="#B2F3D0"/><circle cx="22" cy="15" r="1.5" fill="#B2F3D0"/></svg>Quote follow-up</div><div class="offline">Local demo · No messages sent</div></div></header>
+<main>
+<section class="bar intro"><div><h1>When should reminders stop?</h1><p>Replay a fictional HVAC quote, one event at a time.</p></div>
+<div class="inline tools"><button class="reset" id="reset">Reset</button><button class="primary" id="next"><span id="action"></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M14 6l6 6-6 6"/></svg></button></div></section>
+<nav id="examples" aria-label="Scenarios"></nav>
+<section class="grid">
+<article class="card">
+<div class="bar title"><h2>Event log</h2><span class="small" id="position"></span></div>
+<div id="progress"><span></span></div><ol id="feed"></ol>
+</article>
+<aside class="card">
+<div class="bar status"><h2>Quote Q-1042</h2><div id="state" class="tag"></div></div>
+<div class="small">Heat pump replacement · Atlanta, GA</div><div class="price">$6,480.00</div>
+<div class="note" aria-live="polite" id="note"></div>
+<h3>Reminder schedule</h3>
+<ul class="schedule" id="schedule"></ul>
+<div class="metrics" id="metrics"></div>
+</aside>
+</section>
+<footer class="bar"><span>All times in Atlanta · Mock events · No CRM or phone service connected</span><button id="export">Export event log ↓</button></footer>
+</main>
+<script>/*CORE*/</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'short',day:'numeric'});
+const time=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});
+const names={reply:'Customer replies',booking:'Job booked',accepted:'Quote accepted',optout:'Opt-out',noConsent:'No consent'};
+const actionLabel={consent:'Consent recorded',quote:'Quote opened',reply:'Customer replied',booking:'Job booked',accepted:'Customer accepted',optout:'Customer opted out',closed:'Quote closed'};
+const cause={reply:'Customer replied',booking:'Job booked',accepted:'Quote accepted',optout:'Permission withdrawn',no_consent:'No permission to follow up'};
+const tags={recorded:'Recorded',dry_run:'Simulated',duplicate:'Duplicate',blocked:'Blocked',stopped:'Stopped',ignored:'Ignored'};
+const icons={recorded:'M4 13l5 5 11-12',dry_run:'M7 5l12 7-12 7Z',stopped:'M6 6h12v12H6z',duplicate:'M6 7h10v12H6zM9 4h10v12',blocked:'M6 6l12 12M6 18L18 6',ignored:'M5 12h14'};
+const titles={consent:'Record consent',quote:'Open quote',reply:'Receive reply',booking:'Book job',accepted:'Accept quote',optout:'Opt out'};
+let name,events,n,result;
+function start(key){name=key;events=QuoteFollowup.scenario(name);n=name==='noConsent'?1:2;render()}
+function render(){
+ result=QuoteFollowup.run(events.slice(0,n));
+ const {status,stopReason,cancelled,pending,dryRuns,duplicates,blocked,timeline,dueAt}=result;
+ const last=timeline.at(-1),next=events[n];
+ $('examples').innerHTML=Object.entries(names).map(([k,v])=>'<button data-example="'+k+'" aria-pressed="'+(k===name)+'">'+v+'</button>').join('');
+ $('action').textContent=!next?'Replay this case':next.type==='due'?timeline.some(e=>e.id===next.id)?'Replay same event':'Check reminder '+next.step:titles[next.type];
+ $('position').innerHTML='<b>'+n+' of '+events.length+'</b> events';
+ $('progress').firstElementChild.style.width=(100*n/events.length)+'%';
+ $('feed').innerHTML=timeline.map((e,i)=>{
+   const stamp=new Date(e.at);
+   const title=e.type==='due'?'Reminder '+e.step+(e.action==='duplicate'?' retried':' due'):actionLabel[e.type];
+   const symbol='<div class="icon '+e.action+'"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[e.action]+'"/></svg></div>';
+   return '<li class="'+(i===n-1?'current':'')+'"><div class="date">'+fmt.format(stamp)+'<b>'+time.format(stamp)+'</b></div>'+symbol+'<div class="item"><b>'+title+'</b><em>'+e.id+'</em><span>'+e.label+'</span></div><div class="tag '+e.action+'">'+tags[e.action]+'</div></li>';
+ }).join('');
+ const on=status==='active';
+ $('state').textContent=on?'Active':'Stopped';
+ $('state').className='tag '+(on?'safe':'stopped');
+ let msg=on?['Open quote, consent on file','Three reminders are scheduled for this example.']:[cause[stopReason],cancelled.length?cancelled.length+' pending reminders cancelled.':'No reminders scheduled.'];
+ if(last.action==='dry_run')msg=['Reminder 1 passed the checks','The dry run recorded one eligible reminder.'];
+ if(last.action==='duplicate')msg=['The retry changed nothing','The same event ID can only count once.'];
+ if(last.action==='blocked')msg=[cause[stopReason],'The later reminder was blocked. Nothing was sent.'];
+ $('note').className='note '+(on?'open':'stopped');
+ $('note').innerHTML='<strong>'+msg[0]+'</strong><p>'+msg[1]+'</p>';
+ $('schedule').innerHTML=[1,2,3].map(step=>{
+   const due=dueAt[step-1]?new Date(dueAt[step-1]):null;
+   const state=!due?['hold','Not scheduled']:pending.includes(step)?['active','Pending']:cancelled.includes(step)?['danger','Cancelled']:['done','Simulated'];
+   return '<li><b>Reminder '+step+'</b><small>'+(due?fmt.format(due)+' · '+time.format(due):'')+'</small><b class="'+state[0]+'">'+state[1]+'</b></li>';
+ }).join('');
+ $('metrics').innerHTML=[[dryRuns,'Simulated'],[duplicates,'Duplicates'],[blocked,'Blocked']].map(([n,k])=>'<div><b>'+n+'</b><span>'+k+'</span></div>').join('');
+}
+$('examples').onclick=e=>{let b=e.target.closest('button[data-example]');if(!b)return;start(b.dataset.example);$('examples').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+$('next').onclick=()=>{if(n===events.length)start(name);else {n++;render()}};
+$('reset').onclick=()=>start(name);
+$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({demo:true,scenario:name,messagesSent:0,...result},null,2)],{type:'application/json'}));a.download='quote-Q1042-'+name+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+start('reply');
+</script>
+</body></html>

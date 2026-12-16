@@ -1,0 +1,74 @@
+{
+  "name": "Quote follow-up decisions (offline dry run)",
+  "active": false,
+  "nodes": [
+    {
+      "id": "39cc10af-d53d-46a9-9b99-1b63018ee6f3",
+      "name": "Start manual demo",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "7621073d-e260-48c6-b58c-915dbd6d40fd",
+      "name": "Five synthetic histories",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Fictional examples only. Each is an independent replay.\nconst histories = [\n  {\n    \"scenario\": \"reply\",\n    \"events\": [\n      {\n        \"id\": \"C1\",\n        \"type\": \"consent\",\n        \"at\": \"2026-12-14T14:00:00Z\",\n        \"quoteId\": \"Q-1042\",\n        \"granted\": true\n      },\n      {\n        \"id\": \"Q1\",\n        \"type\": \"quote\",\n        \"at\": \"2026-12-14T14:05:00Z\",\n        \"quoteId\": \"Q-1042\",\n        \"status\": \"open\"\n      },\n      {\n        \"id\": \"D1\",\n        \"type\": \"due\",\n        \"at\": \"2026-12-15T14:05:00Z\",\n        \"quoteId\": \"Q-1042\",\n        \"step\": 1\n      },\n      {\n        \"id\": \"D1\",\n        \"type\": \"due\",\n        \"at\": \"2026-12-15T14:05:00Z\",\n        \"quoteId\": \"Q-1042\",\n        \"step\": 1\n      },\n      {\n        \"id\": \"R1\",\n        \"type\": \"reply\",\n        \"at\": \"2026-12-15T14:12:00Z\",\n        \"quoteId\": \"Q-1042\"\n      },\n      {\n        \"id\": \"D2\",\n        \"type\": \"due\",\n        \"at\": \"2026-12-17T14:05:00Z\",\n        \"quoteId\": \"Q-1042\",\n        \"step\": 2\n      }\n    ]\n  },\n  {\n    \"scenario\": \"booking\",\n    \"events\": [\n      {\n        \"id\": \"C1\",\n        \"type\": \"consent\",\n        \"at\": \"2026-12-14T14:00:00Z\",\n        \"quoteId\": \"Q-1042\",\n        \"granted\": true\n      },\n      {\n        \"id\": \"Q1\",\n        \"type\": \"quote\",\n        \"at\": \"2026-12-14T14:05:00Z\",\n        \"quoteId\": \"Q-1042\",\n        \"status\": \"open\"\n      },\n      {\n        \"id\": \"S1\",\n        \"type\": \"booking\",\n        \"at\": \"2026-12-14T16:30:00Z\",\n        \"quoteId\": \"Q-1042\"\n      },\n      {\n        \"id\": \"D1\",\n        \"type\": \"due\",\n        \"at\": \"2026-12-15T14:05:00Z\",\n        \"quoteId\": \"Q-1042\",\n        \"step\": 1\n      }\n    ]\n  },\n  {\n    \"scenario\": \"optout\",\n    \"events\": [\n      {\n        \"id\": \"C1\",\n        \"type\": \"consent\",\n        \"at\": \"2026-12-14T14:00:00Z\",\n        \"quoteId\": \"Q-1042\",\n        \"granted\": true\n      },\n      {\n        \"id\": \"Q1\",\n        \"type\": \"quote\",\n        \"at\": \"2026-12-14T14:05:00Z\",\n        \"quoteId\": \"Q-1042\",\n        \"status\": \"open\"\n      },\n      {\n        \"id\": \"S1\",\n        \"type\": \"optout\",\n        \"at\": \"2026-12-14T16:30:00Z\",\n        \"quoteId\": \"Q-1042\"\n      },\n      {\n        \"id\": \"D1\",\n        \"type\": \"due\",\n        \"at\": \"2026-12-15T14:05:00Z\",\n        \"quoteId\": \"Q-1042\",\n        \"step\": 1\n      }\n    ]\n  },\n  {\n    \"scenario\": \"accepted\",\n    \"events\": [\n      {\n        \"id\": \"C1\",\n        \"type\": \"consent\",\n        \"at\": \"2026-12-14T14:00:00Z\",\n        \"quoteId\": \"Q-1042\",\n        \"granted\": true\n      },\n      {\n        \"id\": \"Q1\",\n        \"type\": \"quote\",\n        \"at\": \"2026-12-14T14:05:00Z\",\n        \"quoteId\": \"Q-1042\",\n        \"status\": \"open\"\n      },\n      {\n        \"id\": \"S1\",\n        \"type\": \"accepted\",\n        \"at\": \"2026-12-14T16:30:00Z\",\n        \"quoteId\": \"Q-1042\"\n      },\n      {\n        \"id\": \"D1\",\n        \"type\": \"due\",\n        \"at\": \"2026-12-15T14:05:00Z\",\n        \"quoteId\": \"Q-1042\",\n        \"step\": 1\n      }\n    ]\n  },\n  {\n    \"scenario\": \"noConsent\",\n    \"events\": [\n      {\n        \"id\": \"Q1\",\n        \"type\": \"quote\",\n        \"at\": \"2026-12-14T14:05:00Z\",\n        \"quoteId\": \"Q-1042\",\n        \"status\": \"open\"\n      },\n      {\n        \"id\": \"D1\",\n        \"type\": \"due\",\n        \"at\": \"2026-12-15T14:05:00Z\",\n        \"quoteId\": \"Q-1042\",\n        \"step\": 1\n      }\n    ]\n  }\n];\nreturn histories.map(json => ({ json, pairedItem: { item: 0 } }));\n"
+      }
+    },
+    {
+      "id": "626747ea-b4c2-42f3-a823-6327d432454a",
+      "name": "Check follow-ups locally",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Offline decision simulator. Every run consumes the complete history of ONE quote.\nconst QuoteFollowup = (() => {\n  'use strict';\n\n  // Demonstration policy only. The caller supplies due events, never a timer.\n  const offsets = [24, 72, 168];\n  const steps = [1, 2, 3];\n  const stopLabels = {\n    reply: 'Customer replied',\n    booking: 'Job booked',\n    accepted: 'Quote accepted',\n    optout: 'Do not contact',\n    no_consent: 'No affirmative consent',\n    closed: 'Quote closed',\n  };\n  const supported = new Set(['consent', 'quote', 'due', 'reply', 'booking', 'accepted', 'optout', 'closed']);\n  const stopTypes = new Set(['reply', 'booking', 'accepted', 'optout', 'closed']);\n  const key = /^[a-z0-9][a-z0-9._:-]{0,95}$/i;\n\n  function validate(e, quoteId) {\n    if (!e || !supported.has(e.type)) throw new TypeError('Unknown event type');\n    for (const id of [e.id, e.quoteId]) {\n      if (typeof id !== 'string' || !key.test(id)) throw new TypeError('An event ID and quote ID are required');\n    }\n    if (e.quoteId !== quoteId) throw new TypeError('Only one quote per history');\n    if (typeof e.at !== 'string' || !/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{3})?Z$/.test(e.at) ||\n        !Number.isFinite(Date.parse(e.at)) ||\n        new Date(e.at).toISOString() !== (e.at.includes('.') ? e.at : e.at.slice(0, -1) + '.000Z')) {\n      throw new TypeError('Use a valid ISO UTC timestamp');\n    }\n    if (e.type === 'due' && !steps.includes(e.step)) throw new TypeError('Invalid follow-up step');\n    if (e.type === 'consent' && typeof e.granted !== 'boolean') throw new TypeError('Explicit consent flag required');\n    if (e.type === 'quote' && !['open', 'accepted', 'closed'].includes(e.status)) {\n      throw new TypeError('Explicit quote status required');\n    }\n  }\n\n  function run(events) {\n    if (!Array.isArray(events)) throw new TypeError('Expected an array of events');\n    const quoteId = events[0]?.quoteId ?? null;\n    const s = {\n      quoteId, status: 'waiting', stopReason: null, consent: false,\n      dryRuns: 0, duplicates: 0, blocked: 0, pending: [], cancelled: [],\n      dueAt: [], timeline: [],\n    };\n    const seen = new Map();\n    const completed = new Set();\n    const stopInstants = new Set();\n    for (const e of events) {\n      validate(e, quoteId);\n      if (stopTypes.has(e.type) || (e.type === 'consent' && !e.granted) ||\n          (e.type === 'quote' && e.status !== 'open')) stopInstants.add(Date.parse(e.at));\n    }\n    let latest = -Infinity;\n\n    function stop(why, log) {\n      if (why === 'optout') s.consent = false;\n      if (s.stopReason && why !== 'optout') {\n        return log('ignored', s.stopReason, 'Already stopped. No follow-ups reopened.');\n      }\n      s.cancelled.push(...s.pending);\n      s.pending = [];\n      s.status = 'stopped';\n      s.stopReason = why;\n      return log('stopped', why, stopLabels[why] + '. No further follow-ups.');\n    }\n\n    for (const e of events) {\n      const { id, type, at, step } = e;\n      const time = Date.parse(at);\n      const log = (action, reason, label) => {\n        if (action === 'duplicate') s.duplicates++;\n        if (action === 'blocked') s.blocked++;\n        const row = { id, type, at, quoteId, action, reason, label };\n        if (type === 'due') row.step = step;\n        if (type === 'consent') row.granted = e.granted;\n        if (type === 'quote') row.status = e.status;\n        s.timeline.push(row);\n      };\n      const signature = JSON.stringify([type, time, step, e.granted, e.status]);\n      if (seen.has(id)) {\n        if (seen.get(id) !== signature) throw new TypeError('Conflicting payloads for one event ID');\n        log('duplicate', 'event_replay', 'Replay ignored. This event was already processed.');\n        continue;\n      }\n      seen.set(id, signature);\n      const stale = time < latest;\n      latest = Math.max(latest, time);\n      // A late stop still counts. A late consent, quote or due cannot move time back.\n      if (type === 'optout' || (type === 'consent' && !e.granted)) {\n        stop('optout', log);\n      } else if (stopTypes.has(type)) {\n        stop(type, log);\n      } else if (type === 'quote' && e.status !== 'open') {\n        stop(e.status, log);\n      } else if (s.stopReason) {\n        log(type === 'due' ? 'blocked' : 'ignored', s.stopReason, stopLabels[s.stopReason] + '. Follow-up suppressed.');\n      } else if (stale) {\n        log(type === 'due' ? 'blocked' : 'ignored', 'stale', 'Out-of-order event ignored.');\n      } else if (type === 'consent') {\n        s.consent = true;\n        log('recorded', 'consent', 'Customer opted in to quote follow-ups.');\n      } else if (type === 'quote') {\n        if (s.dueAt.length) {\n          log('duplicate', 'existing_quote', 'Quote already recorded. No new follow-ups.');\n        } else if (!s.consent) {\n          stop('no_consent', log);\n        } else {\n          s.status = 'active';\n          s.pending = steps.slice();\n          s.dueAt = offsets.map(h => new Date(time + h * 3600000).toISOString());\n          log('recorded', 'open_quote', 'Open quote recorded. Three follow-ups pending.');\n        }\n      } else if (completed.has(step)) {\n        log('duplicate', 'step_replay', 'Step already simulated. No second follow-up.');\n      } else if (stopInstants.has(time)) {\n        log('blocked', 'simultaneous_stop', 'Stop at the same instant. Follow-up suppressed.');\n      } else if (!s.consent || !s.dueAt.length) {\n        log('blocked', s.consent ? 'no_quote' : 'no_consent', 'Missing consent or open quote.');\n      } else if (step !== s.pending[0]) {\n        log('blocked', 'out_of_sequence', 'An earlier step is still pending.');\n      } else if (time < Date.parse(s.dueAt[step - 1])) {\n        log('blocked', 'too_early', 'This follow-up is not due yet.');\n      } else {\n        completed.add(step);\n        s.pending.shift();\n        s.dryRuns++;\n        if (!s.pending.length) s.status = 'complete';\n        log('dry_run', 'eligible', 'Follow-up ' + step + ' eligible. Dry run only.');\n      }\n    }\n    return s;\n  }\n\n  function scenario(name = 'reply') {\n    const event = (id, type, at, fields) => ({ id, type, at, quoteId: 'Q-1042', ...fields });\n    const consent = event('C1', 'consent', '2026-12-14T14:00:00Z', { granted: true });\n    const quote = event('Q1', 'quote', '2026-12-14T14:05:00Z', { status: 'open' });\n    const first = event('D1', 'due', '2026-12-15T14:05:00Z', { step: 1 });\n    const second = event('D2', 'due', '2026-12-17T14:05:00Z', { step: 2 });\n    if (name === 'reply') {\n      return [consent, quote, first, { ...first },\n        event('R1', 'reply', '2026-12-15T14:12:00Z'), second];\n    }\n    if (['booking', 'optout', 'accepted'].includes(name)) {\n      return [consent, quote, event('S1', name, '2026-12-14T16:30:00Z'), first];\n    }\n    if (name === 'noConsent') return [quote, first];\n    throw new TypeError('Unknown demonstration scenario');\n  }\n\n  return Object.freeze({ run, scenario });\n})();\n\n// n8n Code node, JavaScript, Run Once for All Items.\n// Each item is an independent simulation with its full single-quote history.\nreturn $input.all().map(({ json }, index) => ({\n  json: { scenario: json.scenario, ...QuoteFollowup.run(json.events) },\n  pairedItem: { item: index },\n}));\n"
+      }
+    }
+  ],
+  "connections": {
+    "Start manual demo": {
+      "main": [
+        [
+          {
+            "node": "Five synthetic histories",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Five synthetic histories": {
+      "main": [
+        [
+          {
+            "node": "Check follow-ups locally",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "scope": "Synthetic DEMO partner, SKU LAMP-17, in-memory SQLite",
+  "summary": {
+    "source_files": 8,
+    "attempts": 9,
+    "applied": 3,
+    "replays": 1,
+    "rejected": 5,
+    "price_writes": 5,
+    "sqlite_writes": 8,
+    "zero_write_attempts": 6
+  },
+  "final_prices": {
+    "BE": "EUR 52.00",
+    "CH": "CHF 51.00",
+    "FR": "EUR 44.90"
+  },
+  "attempts": [
+    {
+      "file": "01-launch.json",
+      "result": "applied",
+      "price_writes": 3,
+      "sqlite_writes": 4,
+      "revision": 100,
+      "prices": {
+        "BE": "EUR 52.00",
+        "CH": "CHF 54.00",
+        "FR": "EUR 49.90"
+      }
+    },
+    {
+      "file": "02-french-promo.json",
+      "result": "applied",
+      "price_writes": 1,
+      "sqlite_writes": 2,
+      "revision": 101,
+      "prices": {
+        "BE": "EUR 52.00",
+        "CH": "CHF 54.00",
+        "FR": "EUR 44.90"
+      }
+    },
+    {
+      "file": "02-french-promo.json",
+      "result": "replay",
+      "price_writes": 0,
+      "sqlite_writes": 0,
+      "revision": 101,
+      "prices": {
+        "BE": "EUR 52.00",
+        "CH": "CHF 54.00",
+        "FR": "EUR 44.90"
+      }
+    },
+    {
+      "file": "03-stale.json",
+      "result": "stale_revision",
+      "price_writes": 0,
+      "sqlite_writes": 0,
+      "revision": 101,
+      "prices": {
+        "BE": "EUR 52.00",
+        "CH": "CHF 54.00",
+        "FR": "EUR 44.90"
+      }
+    },
+    {
+      "file": "04-empty.json",
+      "result": "empty_or_missing_offers",
+      "price_writes": 0,
+      "sqlite_writes": 0,
+      "revision": 101,
+      "prices": {
+        "BE": "EUR 52.00",
+        "CH": "CHF 54.00",
+        "FR": "EUR 44.90"
+      }
+    },
+    {
+      "file": "05-duplicate-key.json",
+      "result": "duplicate_market_sku",
+      "price_writes": 0,
+      "sqlite_writes": 0,
+      "revision": 101,
+      "prices": {
+        "BE": "EUR 52.00",
+        "CH": "CHF 54.00",
+        "FR": "EUR 44.90"
+      }
+    },
+    {
+      "file": "06-wrong-currency.json",
+      "result": "market_currency_mismatch",
+      "price_writes": 0,
+      "sqlite_writes": 0,
+      "revision": 101,
+      "prices": {
+        "BE": "EUR 52.00",
+        "CH": "CHF 54.00",
+        "FR": "EUR 44.90"
+      }
+    },
+    {
+      "file": "07-revision-clash.json",
+      "result": "revision_conflict",
+      "price_writes": 0,
+      "sqlite_writes": 0,
+      "revision": 101,
+      "prices": {
+        "BE": "EUR 52.00",
+        "CH": "CHF 54.00",
+        "FR": "EUR 44.90"
+      }
+    },
+    {
+      "file": "08-corrected.json",
+      "result": "applied",
+      "price_writes": 1,
+      "sqlite_writes": 2,
+      "revision": 102,
+      "prices": {
+        "BE": "EUR 52.00",
+        "CH": "CHF 51.00",
+        "FR": "EUR 44.90"
+      }
+    }
+  ]
+}

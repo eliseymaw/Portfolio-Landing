@@ -1,0 +1,147 @@
+{
+  "observations": 16,
+  "code_only": {
+    "correct": 12,
+    "wrong": 2,
+    "review": 2
+  },
+  "with_name": {
+    "correct": 12,
+    "wrong": 0,
+    "review": 4
+  },
+  "collision_rows": [
+    1,
+    3
+  ],
+  "rows": [
+    {
+      "row": 1,
+      "raw_code": "LP-0214",
+      "raw_name": "Amber lamp",
+      "code_only": "LP-0214",
+      "with_name": null,
+      "expected": "LP-O214"
+    },
+    {
+      "row": 2,
+      "raw_code": "LP-0214",
+      "raw_name": "Blue lamp",
+      "code_only": "LP-0214",
+      "with_name": "LP-0214",
+      "expected": "LP-0214"
+    },
+    {
+      "row": 3,
+      "raw_code": "DR-1075",
+      "raw_name": "Outdoor driver",
+      "code_only": "DR-1075",
+      "with_name": null,
+      "expected": "DR-I075"
+    },
+    {
+      "row": 4,
+      "raw_code": "DR-1075",
+      "raw_name": "Indoor driver",
+      "code_only": "DR-1075",
+      "with_name": "DR-1075",
+      "expected": "DR-1075"
+    },
+    {
+      "row": 5,
+      "raw_code": "sw-S219",
+      "raw_name": "Wall switch",
+      "code_only": "SW-S219",
+      "with_name": "SW-S219",
+      "expected": "SW-S219"
+    },
+    {
+      "row": 6,
+      "raw_code": "SW-5219",
+      "raw_name": "Floor switch",
+      "code_only": "SW-5219",
+      "with_name": "SW-5219",
+      "expected": "SW-5219"
+    },
+    {
+      "row": 7,
+      "raw_code": "CB-B319",
+      "raw_name": "Copper cable",
+      "code_only": "CB-B319",
+      "with_name": "CB-B319",
+      "expected": "CB-B319"
+    },
+    {
+      "row": 8,
+      "raw_code": "CB-8319",
+      "raw_name": "Steel cable",
+      "code_only": "CB-8319",
+      "with_name": "CB-8319",
+      "expected": "CB-8319"
+    },
+    {
+      "row": 9,
+      "raw_code": "BX-Z614",
+      "raw_name": "Metal box",
+      "code_only": "BX-Z614",
+      "with_name": "BX-Z614",
+      "expected": "BX-Z614"
+    },
+    {
+      "row": 10,
+      "raw_code": "BX-2614",
+      "raw_name": "Plastic box",
+      "code_only": "BX-2614",
+      "with_name": "BX-2614",
+      "expected": "BX-2614"
+    },
+    {
+      "row": 11,
+      "raw_code": "PL-G451",
+      "raw_name": "Red plate",
+      "code_only": "PL-G451",
+      "with_name": "PL-G451",
+      "expected": "PL-G451"
+    },
+    {
+      "row": 12,
+      "raw_code": "PL-6451",
+      "raw_name": "White plate",
+      "code_only": "PL-6451",
+      "with_name": "PL-6451",
+      "expected": "PL-6451"
+    },
+    {
+      "row": 13,
+      "raw_code": "KD-3274",
+      "raw_name": "Tall frame",
+      "code_only": "KD-3274",
+      "with_name": "KD-3274",
+      "expected": "KD-3274"
+    },
+    {
+      "row": 14,
+      "raw_code": "FT _ 7463",
+      "raw_name": "Track mount",
+      "code_only": null,
+      "with_name": null,
+      "expected": "FT-7463"
+    },
+    {
+      "row": 15,
+      "raw_code": "H R_4923",
+      "raw_name": "Corner bracket",
+      "code_only": null,
+      "with_name": null,
+      "expected": "HR-4923"
+    },
+    {
+      "row": 16,
+      "raw_code": "MN-3487",
+      "raw_name": "Cable clip",
+      "code_only": "MN-3487",
+      "with_name": "MN-3487",
+      "expected": "MN-3487"
+    }
+  ]
+}

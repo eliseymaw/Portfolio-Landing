@@ -1,0 +1,8 @@
+{
+  "partner": "DEMO",
+  "revision": 102,
+  "offers": [
+    {"market": "FR", "sku": "LAMP-17", "currency": "EUR", "price": "0.99"},
+    {"market": "CH", "sku": "LAMP-17", "currency": "EUR", "price": "51.00"}
+  ]
+}

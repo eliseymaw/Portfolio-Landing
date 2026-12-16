@@ -1,0 +1,385 @@
+{
+  "engine": "Windows.Media.Ocr.OcrEngine",
+  "language": "en-US",
+  "words": [
+    {
+      "text": "Item",
+      "x": 23,
+      "y": 22,
+      "width": 40,
+      "height": 15
+    },
+    {
+      "text": "code",
+      "x": 71,
+      "y": 22,
+      "width": 45,
+      "height": 15
+    },
+    {
+      "text": "LP-0214",
+      "x": 23,
+      "y": 77,
+      "width": 91,
+      "height": 17
+    },
+    {
+      "text": "LP-0214",
+      "x": 23,
+      "y": 125,
+      "width": 86,
+      "height": 17
+    },
+    {
+      "text": "DR-1075",
+      "x": 23,
+      "y": 173,
+      "width": 85,
+      "height": 17
+    },
+    {
+      "text": "DR-1075",
+      "x": 23,
+      "y": 221,
+      "width": 92,
+      "height": 17
+    },
+    {
+      "text": "sw-S219",
+      "x": 23,
+      "y": 269,
+      "width": 97,
+      "height": 17
+    },
+    {
+      "text": "SW-5219",
+      "x": 23,
+      "y": 317,
+      "width": 95,
+      "height": 17
+    },
+    {
+      "text": "CB-B319",
+      "x": 23,
+      "y": 365,
+      "width": 92,
+      "height": 17
+    },
+    {
+      "text": "CB-8319",
+      "x": 23,
+      "y": 413,
+      "width": 90,
+      "height": 17
+    },
+    {
+      "text": "BX-Z614",
+      "x": 23,
+      "y": 461,
+      "width": 89,
+      "height": 17
+    },
+    {
+      "text": "BX-2614",
+      "x": 23,
+      "y": 509,
+      "width": 88,
+      "height": 17
+    },
+    {
+      "text": "PL-G451",
+      "x": 23,
+      "y": 557,
+      "width": 88,
+      "height": 17
+    },
+    {
+      "text": "PL-6451",
+      "x": 23,
+      "y": 605,
+      "width": 83,
+      "height": 17
+    },
+    {
+      "text": "KD-3274",
+      "x": 23,
+      "y": 653,
+      "width": 90,
+      "height": 17
+    },
+    {
+      "text": "FT",
+      "x": 24,
+      "y": 701,
+      "width": 26,
+      "height": 17
+    },
+    {
+      "text": "_",
+      "x": 50,
+      "y": 711,
+      "width": 7,
+      "height": 2
+    },
+    {
+      "text": "7463",
+      "x": 59,
+      "y": 701,
+      "width": 50,
+      "height": 17
+    },
+    {
+      "text": "H",
+      "x": 24,
+      "y": 749,
+      "width": 13,
+      "height": 17
+    },
+    {
+      "text": "R_4923",
+      "x": 41,
+      "y": 749,
+      "width": 74,
+      "height": 17
+    },
+    {
+      "text": "MN-3487",
+      "x": 23,
+      "y": 797,
+      "width": 94,
+      "height": 17
+    },
+    {
+      "text": "Description",
+      "x": 266,
+      "y": 22,
+      "width": 108,
+      "height": 19
+    },
+    {
+      "text": "Amber",
+      "x": 265,
+      "y": 77,
+      "width": 68,
+      "height": 17
+    },
+    {
+      "text": "lamp",
+      "x": 340,
+      "y": 77,
+      "width": 48,
+      "height": 22
+    },
+    {
+      "text": "Blue",
+      "x": 266,
+      "y": 125,
+      "width": 44,
+      "height": 17
+    },
+    {
+      "text": "lamp",
+      "x": 318,
+      "y": 125,
+      "width": 48,
+      "height": 22
+    },
+    {
+      "text": "Outdoor",
+      "x": 266,
+      "y": 173,
+      "width": 83,
+      "height": 17
+    },
+    {
+      "text": "driver",
+      "x": 356,
+      "y": 173,
+      "width": 58,
+      "height": 17
+    },
+    {
+      "text": "Indoor",
+      "x": 267,
+      "y": 221,
+      "width": 64,
+      "height": 17
+    },
+    {
+      "text": "driver",
+      "x": 337,
+      "y": 221,
+      "width": 59,
+      "height": 17
+    },
+    {
+      "text": "Wall",
+      "x": 265,
+      "y": 269,
+      "width": 44,
+      "height": 17
+    },
+    {
+      "text": "switch",
+      "x": 317,
+      "y": 269,
+      "width": 63,
+      "height": 17
+    },
+    {
+      "text": "Floor",
+      "x": 267,
+      "y": 317,
+      "width": 51,
+      "height": 17
+    },
+    {
+      "text": "switch",
+      "x": 325,
+      "y": 317,
+      "width": 63,
+      "height": 17
+    },
+    {
+      "text": "Copper",
+      "x": 266,
+      "y": 365,
+      "width": 76,
+      "height": 22
+    },
+    {
+      "text": "cable",
+      "x": 349,
+      "y": 365,
+      "width": 54,
+      "height": 17
+    },
+    {
+      "text": "Steel",
+      "x": 266,
+      "y": 413,
+      "width": 50,
+      "height": 17
+    },
+    {
+      "text": "cable",
+      "x": 324,
+      "y": 413,
+      "width": 54,
+      "height": 17
+    },
+    {
+      "text": "Metal",
+      "x": 266,
+      "y": 461,
+      "width": 54,
+      "height": 17
+    },
+    {
+      "text": "box",
+      "x": 328,
+      "y": 461,
+      "width": 36,
+      "height": 17
+    },
+    {
+      "text": "Plastic",
+      "x": 266,
+      "y": 509,
+      "width": 66,
+      "height": 17
+    },
+    {
+      "text": "box",
+      "x": 340,
+      "y": 509,
+      "width": 36,
+      "height": 17
+    },
+    {
+      "text": "Red",
+      "x": 267,
+      "y": 557,
+      "width": 39,
+      "height": 17
+    },
+    {
+      "text": "plate",
+      "x": 315,
+      "y": 557,
+      "width": 48,
+      "height": 22
+    },
+    {
+      "text": "White",
+      "x": 265,
+      "y": 605,
+      "width": 58,
+      "height": 17
+    },
+    {
+      "text": "plate",
+      "x": 331,
+      "y": 605,
+      "width": 48,
+      "height": 22
+    },
+    {
+      "text": "Tall",
+      "x": 265,
+      "y": 653,
+      "width": 36,
+      "height": 17
+    },
+    {
+      "text": "frame",
+      "x": 308,
+      "y": 653,
+      "width": 58,
+      "height": 17
+    },
+    {
+      "text": "Track",
+      "x": 265,
+      "y": 701,
+      "width": 58,
+      "height": 17
+    },
+    {
+      "text": "mount",
+      "x": 331,
+      "y": 701,
+      "width": 63,
+      "height": 17
+    },
+    {
+      "text": "Corner",
+      "x": 266,
+      "y": 749,
+      "width": 71,
+      "height": 17
+    },
+    {
+      "text": "bracket",
+      "x": 344,
+      "y": 749,
+      "width": 76,
+      "height": 17
+    },
+    {
+      "text": "Cable",
+      "x": 266,
+      "y": 797,
+      "width": 59,
+      "height": 17
+    },
+    {
+      "text": "clip",
+      "x": 333,
+      "y": 797,
+      "width": 33,
+      "height": 22
+    }
+  ],
+  "os": "10.0.26300"
+}

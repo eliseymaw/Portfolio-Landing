@@ -1,0 +1,9 @@
+movimento;dia;fornecedor;valor;ref_fatura
+M01;2026-11-03;Alfa Papelaria;126,40;FT-101
+M02;2026-11-04;Lume Ótica;84,50;
+M03;2026-11-06;Rio Claro;43,20;
+M04;2026-11-09;Maré Transportes;95,00;FT-404
+M05;2026-11-10;Maré Transportes;95,00;FT-404
+M06;2026-11-11;Norte Dados;99,95;FT-505
+M07;2026-11-12;Brisa Norte;26,00;FT-601
+M08;2026-11-13;Café do Largo;61,50;FT-602

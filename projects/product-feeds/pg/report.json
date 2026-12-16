@@ -1,0 +1,105 @@
+{
+  "engine": "PostgreSQL 19.0 (PGlite 0.6.3) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit",
+  "matched_sqlite": 9,
+  "attempts": [
+    {
+      "file": "01-launch.json",
+      "result": "applied",
+      "price_writes": 3,
+      "revision": 100,
+      "prices": {
+        "BE": "EUR 52.00",
+        "CH": "CHF 54.00",
+        "FR": "EUR 49.90"
+      }
+    },
+    {
+      "file": "02-french-promo.json",
+      "result": "applied",
+      "price_writes": 1,
+      "revision": 101,
+      "prices": {
+        "BE": "EUR 52.00",
+        "CH": "CHF 54.00",
+        "FR": "EUR 44.90"
+      }
+    },
+    {
+      "file": "02-french-promo.json",
+      "result": "replay",
+      "price_writes": 0,
+      "revision": 101,
+      "prices": {
+        "BE": "EUR 52.00",
+        "CH": "CHF 54.00",
+        "FR": "EUR 44.90"
+      }
+    },
+    {
+      "file": "03-stale.json",
+      "result": "stale_revision",
+      "price_writes": 0,
+      "revision": 101,
+      "prices": {
+        "BE": "EUR 52.00",
+        "CH": "CHF 54.00",
+        "FR": "EUR 44.90"
+      }
+    },
+    {
+      "file": "04-empty.json",
+      "result": "empty_or_missing_offers",
+      "price_writes": 0,
+      "revision": 101,
+      "prices": {
+        "BE": "EUR 52.00",
+        "CH": "CHF 54.00",
+        "FR": "EUR 44.90"
+      }
+    },
+    {
+      "file": "05-duplicate-key.json",
+      "result": "duplicate_market_sku",
+      "price_writes": 0,
+      "revision": 101,
+      "prices": {
+        "BE": "EUR 52.00",
+        "CH": "CHF 54.00",
+        "FR": "EUR 44.90"
+      }
+    },
+    {
+      "file": "06-wrong-currency.json",
+      "result": "market_currency_mismatch",
+      "price_writes": 0,
+      "revision": 101,
+      "prices": {
+        "BE": "EUR 52.00",
+        "CH": "CHF 54.00",
+        "FR": "EUR 44.90"
+      }
+    },
+    {
+      "file": "07-revision-clash.json",
+      "result": "revision_conflict",
+      "price_writes": 0,
+      "revision": 101,
+      "prices": {
+        "BE": "EUR 52.00",
+        "CH": "CHF 54.00",
+        "FR": "EUR 44.90"
+      }
+    },
+    {
+      "file": "08-corrected.json",
+      "result": "applied",
+      "price_writes": 1,
+      "revision": 102,
+      "prices": {
+        "BE": "EUR 52.00",
+        "CH": "CHF 51.00",
+        "FR": "EUR 44.90"
+      }
+    }
+  ]
+}

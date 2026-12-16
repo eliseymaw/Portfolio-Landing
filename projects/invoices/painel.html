@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Conferência de faturas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#102f3a;background:#f2f6f7;font:16px/1.45 'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#123a46;color:white}header>div,main{max-width:1490px;margin:auto;padding:0 4vw}header>div{height:67px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,38px);letter-spacing:-.9px;line-height:1.2;font-weight:650}h2{font-size:24px;line-height:1.3;letter-spacing:-.4px}h3{font-size:17px}
+.logo,.spread,.summary,.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:19px;font-weight:650}.spread{justify-content:space-between}header span{font-size:14px;color:#dcf4f3}
+button{color:#14343c;font:inherit;font-weight:600;background:white;cursor:pointer;border:1px solid #c5d5db;border-radius:7px;padding:10px 16px}
+button:focus-visible,textarea:focus-visible{outline:3px solid #2177bc;outline-offset:3px}
+button:hover{background:#eef6fa}button:disabled{opacity:.5;cursor:default}
+.primary{color:white;background:#066450;border-color:#066450}.primary:hover{background:#004d40}.primary:disabled{background:#a4b9b7}
+.intro{margin:28px 0 23px}.intro p{margin-top:7px;color:#4b636b}.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(340px,1fr);gap:22px;align-items:start}
+.panel,aside{background:white;border:1px solid #d6e0e3;border-radius:12px;overflow:hidden}
+.tabs{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:0 18px;border-bottom:1px solid #d6e0e3}
+.tabs button{font-size:15px;display:inline-flex;align-items:center;gap:6px;line-height:1.2;border:0;border-bottom:3px solid transparent;border-radius:0;padding:16px 0 14px;background:none;color:#4b636b}
+.tabs button[aria-pressed=true]{color:#056552;border-bottom-color:#056552}
+.tabs b{font-size:13px;border-radius:5px;background:#edf3f4;padding:3px 6px}
+.row{display:grid;grid-template-columns:12% minmax(0,1fr) 17% 21% 19%;align-items:center;text-align:left;gap:0;line-height:1.25}
+.row span{overflow-wrap:anywhere;padding-right:6px}.row span:nth-child(3){text-align:right;padding-right:18px}
+button.row{display:grid;width:100%;border:0;border-top:1px solid #e4eced;border-left:4px solid transparent;font-size:15px;font-weight:400;border-radius:0;padding:12px 12px 12px 14px;min-height:60px}
+button.row[aria-pressed=true]{background:#e8f4f0;border-left-color:#087761}
+.row b{font-weight:600}.row small{font-size:12px;color:#587279;display:block;margin-top:3px}
+.keys{font-size:13px;color:#4a636b;padding:12px 12px 12px 18px;background:#f9fbfc}
+.ok{color:#00644d}.review{color:#8f4a0f}.missing{color:#2258a6}.flag{font-size:14px;font-weight:600;line-height:1.3}
+.panelFooter{padding:14px 18px;background:#f6fafb;border-top:1px solid #dae7e8;font-size:14px;color:#465f69}
+aside{padding:20px;position:sticky;top:10px}
+aside h2{margin:8px 0 3px;overflow-wrap:anywhere}aside p,small{font-size:14px;color:#46626b}
+aside h3{margin:19px 0 7px}.badge{color:#42616b;font-size:14px}
+.notice{line-height:1.45;padding:13px;background:#fef2de;border-left:3px solid #db953b;color:#73400b;margin:17px 0 14px;font-size:15px}
+.notice.y{background:#eaf7f0;color:#075740;border-color:#189773}.notice.b{background:#eaf3ff;color:#154e8a;border-color:#458add}
+.rec{margin-top:8px;padding:12px;border:1px solid #dbe5e8;border-radius:8px}.rec p{line-height:1.5;margin:6px 0 1px}
+.meter{height:5px;background:#deeaed;border-radius:5px;margin:9px 0;overflow:hidden}.meter div{height:100%;background:#16745f}
+.rec .spread b:last-child{font-size:14px;color:#184f56}
+textarea{width:100%;font:inherit;font-size:15.5px;line-height:1.55;border:1px solid #b5cdd3;color:#12333e;background:white;padding:11px 12px;border-radius:6px;resize:vertical}
+.wide{width:100%;margin:12px 0}.hint{line-height:1.5;margin-top:11px}.extra{margin:20px 0 32px;align-items:baseline;color:#4b636b;font-size:14px}
+.empty{padding:30px;text-align:center}.reset{font-size:14px;border:0;background:transparent;color:#155f65;padding:5px}
+@media(max-width:1130px){header>div,main{padding:0 22px}.grid{gap:14px;grid-template-columns:minmax(0,1.55fr) minmax(330px,1fr)}button.row{font-size:14px}.flag{font-size:13px}.tabs{gap:10px;padding:0 11px}.tabs button{font-size:14px}.row span:nth-child(3){padding-right:10px}}
+@media(max-width:925px){.grid{grid-template-columns:1fr}aside{position:static}.intro{gap:15px}.extra{align-items:flex-start}}
+@media(max-width:590px){header>div,main{padding-inline:13px}header span{font-size:12px;max-width:150px;text-align:right}.logo{font-size:17px}.intro{margin-top:21px}.intro p{font-size:14px}.tabs{gap:4px 14px;padding:7px 12px}.tabs button{padding:7px 0 5px;font-size:13px}.keys{display:none}button.row{grid-template-columns:17% 1fr 30%;row-gap:7px;line-height:1.35}.row span:nth-child(3){padding:0}.row span:nth-child(4){grid-column:2}.row span:nth-child(5){text-align:right;padding:0}aside{padding:16px}}
+</style>
+</head>
+<body>
+<header><div><div class="logo"><svg width="29" height="28" viewBox="0 0 30 28" aria-hidden="true"><path d="M1 4h27M1 13h16M1 22h12" stroke="#adf0d7" stroke-width="4"/><path d="M17 20l4 4 8-11" stroke="white" fill="none" stroke-width="3"/></svg>Conferência</div><span id="mode"></span></div></header>
+<main>
+<section class="intro spread"><div><h1>Reconciliação de faturas</h1><p id="subtitle"></p></div><button id="export">Exportar revisão</button></section>
+<div class="grid">
+<section class="panel" aria-label="Movimentos">
+  <div class="tabs" role="group" aria-label="Estado" id="tabs"></div>
+  <div class="row keys"><span>Data</span><span>Fornecedor</span><span>Débito</span><span>Fatura</span><span>Estado</span></div>
+  <div id="list"></div>
+  <div class="panelFooter spread"><strong id="summary"></strong><span>Sem envio automático</span></div>
+</section>
+<aside id="detail" tabindex="-1" aria-live="polite"></aside>
+</div>
+<div class="extra spread"><span>Os pontos ajudam a ordenar os candidatos. A decisão final cabe ao contabilista.</span><button class="reset" id="clear" disabled>Repor decisões</button></div>
+</main>
+<script type="application/json" id="data">__EXAMPLE__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const input=JSON.parse($('data').textContent),rows=input.rows;
+const safe=x=>String(x??'').replace(/[<>&"']/g,t=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[t]));
+const eur=c=>new Intl.NumberFormat('pt-PT',{style:'currency',currency:'EUR'}).format(c/100);
+const date=d=>d.split('-').reverse().join('/');
+const tabs={all:'Todos',proposed:'Propostas',review:'A rever',missing:'Sem fatura'};
+const detailReasons={
+  tie:'Duas ou mais faturas têm a mesma pontuação. Confirme a referência antes de escolher.',
+  reference_absent:'O movimento não indica a referência da fatura.',
+  reference_differs:'A referência do documento não coincide.',
+  amount_differs:'O valor pago difere do valor faturado.',
+  date_review:'A data está fora da janela de 0 a 45 dias após a emissão.',
+  payee_differs:'A referência e o valor não bastam. O fornecedor é diferente.',
+  repeated_invoice:'A referência está repetida para o mesmo fornecedor.',
+  competing_movements:'A mesma fatura foi indicada em mais de um movimento.',
+  no_candidate:'Não foi encontrada uma fatura correspondente nos dados importados.'
+};
+const done=new Map();
+let filter='all',current=rows.findIndex(x=>x.flags.includes('competing_movements'));if(current<0)current=0;
+$('mode').textContent=input.demo?'Dados fictícios · Demonstração local':'Revisão local · Dados da importação';
+$('subtitle').textContent=input.demo?'Novembro de 2026 · 8 movimentos bancários e 7 faturas em CSV':'Compare o extrato com as faturas e reveja as exceções.';
+function view(){
+ let visible=rows.map((r,i)=>i).filter(i=>filter==='all'||rows[i].state===filter);
+ if(!visible.includes(current))current=visible[0]??-1;
+ $('tabs').innerHTML=Object.entries(tabs).map(([k,v])=>'<button data-kind="'+k+'" aria-pressed="'+(k===filter)+'">'+v+' <b>'+rows.filter(x=>k==='all'||x.state===k).length+'</b></button>').join('');
+ $('list').innerHTML=visible.map(i=>{
+   let r=rows[i],m=r.movement,choices=r.candidates;
+   const title=choices.length>1&&choices[0].score===choices[1].score?'Empate':choices[0]?.ref||'—';
+   const label=done.has(i)?(r.state==='missing'?'Aprovado':'Validada'):r.flags.includes('competing_movements')?'Conflito':r.state==='review'?'A rever':r.state==='missing'?'Sem fatura':'Proposta';
+   return '<button class="row" data-order="'+i+'" aria-pressed="'+(current===i)+'"><span>'+date(m.date).slice(0,5)+'</span><span><b>'+safe(m.payee)+'</b><small>'+safe(m.id)+'</small></span><span><b>'+eur(m.cents)+'</b></span><span>'+safe(title)+'</span><span class="flag '+(done.has(i)||r.state==='proposed'?'ok':r.state)+'">'+safe(label)+'</span></button>';
+ }).join('')||'<p class="empty">Sem movimentos neste grupo.</p>';
+ $('summary').textContent=done.size+' de '+rows.length+' com aprovação manual';
+ $('clear').disabled=!done.size;
+ let r=rows[current],p=$('detail');
+ if(!r){p.innerHTML='<h2>Sem movimentos</h2>';return;}
+ let m=r.movement, top=r.candidates[0];
+ let note=r.flags.map(f=>detailReasons[f]).join(' ');
+ if(r.state==='proposed')note='Existe uma única correspondência sem conflito. Confirme os dados antes de validar.';
+ if(r.flags.includes('competing_movements')){
+   let related=rows.filter(x=>x.candidates.some(a=>a.invoice_id===top.invoice_id)).map(x=>x.movement.id);
+   note='A fatura '+top.ref+' aparece em '+related.join(' e ')+'. Mesmo com 100 pontos, os movimentos ficam por validar para evitar uma associação em duplicado.';
+   if(top.score!==100)note='A fatura '+top.ref+' aparece em '+related.join(' e ')+'. '+r.flags.map(f=>detailReasons[f]).join(' ');
+ }
+ if(r.flags.includes('amount_differs'))note+=' Diferença de '+eur(Math.abs(top.delta_cents))+'.';
+ let cards=r.candidates.slice(0,3).map(c=>'<div class="rec"><div class="spread"><b>'+safe(c.ref)+'</b><b>'+c.score+' / 100 pontos</b></div><div class="meter"><div style="width:'+c.score+'%"></div></div><p>Referência '+(c.ref_equal?40:0)+' · Valor '+(c.amount_equal?30:0)+' · Fornecedor '+(c.payee_equal?20:0)+' · Data '+(c.in_window?10:0)+'</p></div>').join('');
+ p.innerHTML='<div class="spread badge"><span>'+safe(m.id)+' · '+date(m.date)+'</span><b>'+eur(m.cents)+'</b></div><h2>'+safe(m.payee)+'</h2><p>Referência do extrato — '+safe(m.ref||'não indicada')+'</p>'+
+ '<div class="notice '+(r.state==='missing'?'b':r.state==='proposed'?'y':'')+'">'+safe(note)+'</div>'+
+ (r.state==='missing'?'<h3>Rascunho para o cliente</h3><textarea aria-label="Rascunho" id="msg" rows="5" '+(done.has(current)?'readonly':'')+'>'+safe(done.get(current)?.text||r.draft)+'</textarea>':'<h3>Faturas candidatas</h3>'+cards)+
+ (r.state==='review'?'<p class="hint">Validação suspensa. Confirme os documentos originais.</p>':'<button class="wide '+(done.has(current)?'':'primary')+'" id="accept">'+(done.has(current)?'Anular aprovação':r.state==='missing'?'Aprovar rascunho':'Validar correspondência')+'</button>')+
+ (r.state==='missing'?'<div class="notice '+(done.has(current)?'y':'b')+'">'+(done.has(current)?'Rascunho aprovado. Nenhum email enviado.':'Pendente de aprovação. O painel não envia emails.')+'</div>':'')+
+ '<button id="back" class="reset">Voltar à lista</button>';
+ if($('accept'))$('accept').onclick=()=>{
+   if(done.has(current))done.delete(current);
+   else if(r.state==='missing'){
+       if(!$('msg').value.trim())return;
+       done.set(current,{text:$('msg').value,approved:true,sent:false});
+   }else if(r.proposal)done.set(current,{invoice_id:r.proposal,approved:true});
+   view();
+ };
+ $('back').hidden=innerWidth>925;
+ $('back').onclick=()=>$('list').scrollIntoView();
+}
+$('list').onclick=e=>{let b=e.target.closest('button[data-order]');if(!b)return;current=Number(b.dataset.order);view();if(innerWidth<=925)$('detail').scrollIntoView();};
+$('tabs').onclick=e=>{let b=e.target.closest('button[data-kind]');if(!b)return;filter=b.dataset.kind;view()};
+$('clear').onclick=()=>{if(confirm('Repor todas as decisões desta sessão?')){done.clear();view()}};
+$('export').onclick=()=>{
+ const obj={simulation:input.demo,decisions:rows.map((r,i)=>({movement:r.movement.id,state:r.state,flags:r.flags,review:done.get(i)||null}))};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));a.download='revisao.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+};
+view();
+</script></body></html>
