@@ -15,6 +15,7 @@
 | [Спальня Dune](https://eliseymaw.github.io/sayeli-portfolio/projects/dune/) | Перейти от общего вида комнаты к канту и мягкому изголовью |
 | [Десерт Cassis](https://eliseymaw.github.io/sayeli-portfolio/projects/cassis/) | Посмотреть, как четырёхсекундный ролик повторяется в меню ресторана |
 | [Видео](https://eliseymaw.github.io/sayeli-portfolio/projects/#film) | Посмотреть ролик про товар и разбор расчёта с записью экрана |
+| [Мальдивы за 12 секунд](https://eliseymaw.github.io/sayeli-portfolio/projects/lagon/) | Пересмотреть переход от катера к черепахе и послушать, как меняется звук |
 | [Тексты и звук](https://eliseymaw.github.io/sayeli-portfolio/projects/#stories) | Послушать фрагмент с проходящим поездом и открыть сценарий |
 
 Данные в примерах вымышлены. У проектов с серверной частью есть локальные инструкции и наборы проверок.

@@ -26,10 +26,13 @@ if (video) {
   const button = document.querySelector('.play');
   const cover = document.querySelector('.cover');
   const statusLine = document.getElementById('status');
+  const initialText = button.textContent;
+  const description = statusLine.textContent;
+  const cue = document.querySelector('.cue');
   function update() {
     button.classList.toggle('playing', !video.paused);
     button.textContent = video.paused
-      ? (video.currentTime > 0 ? 'Продолжить' : 'Смотреть в движении')
+      ? (video.ended ? 'Сначала' : video.currentTime > 0 ? 'Продолжить' : initialText)
       : 'Пауза';
   }
   function showFallback() {
@@ -38,23 +41,29 @@ if (video) {
     update();
     statusLine.textContent = 'Не удалось запустить ролик. Попробуйте открыть файл MP4 по ссылке ниже.';
   }
-  button.addEventListener('click', () => {
-    if (!video.paused) return video.pause();
+  function startAt(time) {
     cover.hidden = true;
     video.controls = true;
+    if (time !== undefined) video.currentTime = time;
     video.play().catch(error => {
       if (error.name !== 'AbortError') showFallback();
     });
-  });
+  }
+  button.addEventListener('click', () => video.paused ? startAt() : video.pause());
+  if (cue) {
+    cue.hidden = false;
+    cue.addEventListener('click', () => startAt(2.88));
+  }
   cover.addEventListener('click', () => {
     button.focus({preventScroll: true});
     button.click();
   });
   video.addEventListener('playing', () => {
-    statusLine.textContent = 'Ролик повторяется без звука.';
+    statusLine.textContent = description;
     update();
   });
   video.addEventListener('pause', update);
+  video.addEventListener('ended', update);
   video.addEventListener('error', showFallback);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) video.pause();

@@ -104,8 +104,9 @@ async (page) => {
       await btn.click();
       await page.locator('.portfolio').click();
       await page.locator('[data-project="studio"]').waitFor({ state: 'visible' });
-      check(await page.locator('[href="cassis/"]').isVisible(), 'missing cassis link');
-      await page.locator('[href="dune/"]').click();
+      const studio = page.locator('[data-project="studio"]');
+      check(await studio.locator('[href="cassis/"]').isVisible(), 'missing cassis link');
+      await studio.locator('[href="dune/"]').click();
       await page.locator('.dune').waitFor();
       await page.goBack();
       await page.locator('[data-project="studio"]').waitFor({ state: 'visible' });

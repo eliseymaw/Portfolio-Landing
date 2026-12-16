@@ -1,5 +1,6 @@
 .dune { --accent: #774432 }
 .cassis { --accent: #16483f }
+.lagon { --accent: #11545c }
 .piece { max-width: 1792px; padding: 0 4.25% }
 .piece .mast { gap: clamp(22px,3vw,54px); min-height: clamp(84px,7vw,125px) }
 .piece .brand span { color: var(--accent) }
@@ -41,6 +42,14 @@
 .piece footer { margin-top: 38px; border-top: 1px solid var(--edge); justify-content: flex-start; align-items: baseline }
 .piece footer span { margin-right: auto }
 .piece footer a:last-child { display: none }
+.lagon main { grid-template-columns: minmax(0, .93fr) minmax(0, 1fr); margin-top: 0 }
+.lagon .picture { width: min(94%, 44svh, 440px); justify-self: center }
+.lagon h1 { font-size: clamp(54px, 5.2vw, 88px) }
+.lagon .caption { min-height: 0 }
+.lagon .info { max-width: 485px }
+.screening { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px }
+.cue { font-weight: 540; padding: 10px 0; min-height: 44px; text-decoration: underline; text-underline-offset: .26em }
+.cue:hover { color: var(--accent) }
 @media (min-width: 901px) and (max-width: 1120px) {
   .piece main { grid-template-columns: minmax(0,1.52fr) minmax(0,1fr); column-gap: 4% }
   .piece h1 { font-size: 43px }
@@ -60,6 +69,13 @@
   .info .caption { order: -1; margin: 9px 0 17px; min-height: 0; font-size: 14px }
   .detail-controls button { font-size: 15px; padding-inline: 15px }
   .piece footer { margin-top: 22px; padding-top: 18px; flex-direction: column; gap: 12px }
+  .lagon .picture { width: min(100%, 34svh, 363px) }
+  .lagon h1 { font-size: clamp(31px,7vw,46px) }
+  .lagon h1 br { display: none }
+  .lagon .info { max-width: 600px }
+  .screening { order: -2 }
+  .screening .play { padding-inline: 16px; font-size: 15px }
+  .cue { font-size: 15px }
 }
 @media (max-width: 560px) {
   .piece .mast { min-height: 68px }
@@ -73,6 +89,9 @@
   .detail-controls button { padding-inline: 8px; font-size: 14px }
   .piece .contact { padding: 10px 12px }
   .piece .mast { gap: 8px }
+  .screening { gap: 4px 12px }
+  .screening .play, .cue { font-size: 14px }
+  .screening .play { padding-inline: 12px }
 }
 @media (prefers-reduced-motion: reduce) {
   .picture img { transition: none }

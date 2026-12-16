@@ -7,6 +7,7 @@
 | [viewports.cjs](viewports.cjs) | Шесть разделов на семи ширинах от 320 до 1440 пикселей. Навигация и иллюстрации должны умещаться на экране. |
 | [gallery.cjs](gallery.cjs) | Остатки для 15 вариантов ветровки, ракурсы, расчёт проживания, цены ленты в смете, интерьер, воспроизведение видео и звука. |
 | [products.cjs](products.cjs) | Страницы Dune и Cassis на 14 ширинах, крупные планы, обложки, повтор ролика, пауза, клавиатура и переход к контактам. |
+| [lagon.cjs](lagon.cjs) | Вертикальный ролик на девяти ширинах, переход к склейке, повторный запуск и возврат в видеогалерею. |
 
 ## Запуск
 
@@ -23,6 +24,7 @@ npx --yes --package @playwright/cli@0.1.26 playwright-cli --session=gallery open
 npx --yes --package @playwright/cli@0.1.26 playwright-cli --session=gallery run-code --filename=projects/gallery/checks/viewports.cjs
 npx --yes --package @playwright/cli@0.1.26 playwright-cli --session=gallery run-code --filename=projects/gallery/checks/gallery.cjs
 npx --yes --package @playwright/cli@0.1.26 playwright-cli --session=gallery run-code --filename=projects/gallery/checks/products.cjs
+npx --yes --package @playwright/cli@0.1.26 playwright-cli --session=gallery run-code --filename=projects/gallery/checks/lagon.cjs
 npx --yes --package @playwright/cli@0.1.26 playwright-cli --session=gallery close
 ```
 

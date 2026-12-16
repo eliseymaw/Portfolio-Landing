@@ -39,6 +39,7 @@
 
 | Работа | Что посмотреть | Исходники |
 |---|---|---|
+| [Мальдивы](lagon/) | [С высоты под воду за 12 секунд](https://eliseymaw.github.io/sayeli-portfolio/projects/lagon/) | [Монтаж](lagon/shots.cjs), [титры](lagon/finish.cjs) и [музыка](lagon/score.py) |
 | [Спальня Dune](dune/) | [Рассмотреть обивку изголовья и кант](https://eliseymaw.github.io/sayeli-portfolio/projects/dune/) | [Сцена Blender](dune/build/Dune.blend) |
 | [Десерт Cassis](cassis/) | [Запустить ролик в меню](https://eliseymaw.github.io/sayeli-portfolio/projects/cassis/) или [открыть кадр](cassis/Cassis.png) | [Сцена Blender](cassis/build/Cassis.blend) |
 | [Утро в детском саду](morning/) | [Три ракурса и две палитры](morning/Morning.pdf) | [Сцена Blender](morning/build/Morning.blend) |
