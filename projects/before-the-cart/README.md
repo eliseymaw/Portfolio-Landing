@@ -1,6 +1,6 @@
 # Before the cart
 
-[Play the film](https://eliseymaw.github.io/sayeli-portfolio/projects/before-the-cart/) · [Direct MP4](Before-the-cart.mp4) · [English captions](captions.srt) · [Voice and transcript](source/voice/)
+[Play 16:9](https://eliseymaw.github.io/sayeli-portfolio/projects/before-the-cart/) · [Play 9:16](https://eliseymaw.github.io/sayeli-portfolio/projects/before-the-cart/#shorts) · [Wide MP4](Before-the-cart.mp4) · [Vertical MP4](Before-the-cart-Shorts.mp4) · [English captions](captions.srt) · [Voice and transcript](source/voice/)
 
 [![Costco, Before the cart. An illustrated shopping cart in a warehouse aisle.](opening.jpg)](https://eliseymaw.github.io/sayeli-portfolio/projects/before-the-cart/)
 
@@ -31,7 +31,9 @@ The receipt uses the three reported figures. Dividing fees by revenue gives 1.94
 | 10.60 s | 265 | The same fees as a share of revenue |
 | 13.16 s | 329 | A separate measure, the renewal rate |
 
-The wide film is 1600 × 900 at 25 fps, with 450 frames and 18 seconds of stereo audio. In the browser, the chapter buttons jump to the relevant frames. English captions are supplied in WebVTT and SRT.
+Both films run for 18 seconds at 25 fps. The 1600 × 900 and 1080 × 1920 versions share the same 450-frame timeline and stereo track. Switch formats in the player to compare a moment or jump to a chapter. English captions are supplied in WebVTT and SRT.
+
+The phone edit uses a separate [layout](source/portrait.cjs). The receipt slides sideways into the space above the captions. A mint marker follows each word, using [onsets measured in frames](source/words.json). Each word has a start frame and each group has an exclusive end.
 
 ## Rebuild
 
@@ -45,8 +47,10 @@ npm install --no-save --no-package-lock @napi-rs/canvas@0.1.100
 python mix.py
 node paper.cjs --preview
 node paper.cjs
+node paper.cjs --tall --preview
+node paper.cjs --tall
 ```
 
 To regenerate the two Blender layers with the bpy Python module, use `python props.py cart` and `python props.py aisle`. These commands replace the PNGs in the art folder. The [voice notes](source/voice/) describe how to reproduce the five edited takes without a voice model.
 
-For checks in a full portfolio checkout, run `node --test check.test.cjs` from this folder. The tests reuse the [title editor](../title-studio/) to check the caption timeline. The re-encoded sample kept all 450 frames and the same AAC stream. Rendering, fonts and compression can affect pixel values on a fresh build.
+For checks in a full portfolio checkout, run `node --test check.test.cjs` from this folder. The tests reuse the [title editor](../title-studio/) to check the caption timeline. Both re-encoded samples kept all 450 frames and the same AAC stream. Rendering, fonts and compression can affect pixel values on a fresh build.

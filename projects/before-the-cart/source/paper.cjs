@@ -5,7 +5,9 @@ const {spawn}=require('node:child_process'),{once}=require('node:events')
 const C=require('./cue.json')
 process.chdir(__dirname)
 const W=1600,H=900,U=1600,V=900
-const cv=createCanvas(W,H),q=cv.getContext('2d')
+const tall=process.argv.includes('--tall')
+const file=tall?'Before-the-cart-Shorts.mp4':'Before-the-cart.mp4'
+const cv=createCanvas(tall?1080:W,tall?1920:H),q=cv.getContext('2d')
 const ink='#0b2824',dark='#0b211f',salt='#f6f3e7',orange='#fc552b',mint='#d5fe55',white='#fffcf1',gray='#698075'
 const cap=x=>Math.min(1,Math.max(0,x)),s=x=>cap(x)**2*(3-2*cap(x)),ease=x=>1-(1-cap(x))**3
 const mix=(a,b,t)=>a+(b-a)*t, pop=x=>1+2.42*(cap(x)-1)**3+1.42*(cap(x)-1)**2
@@ -176,8 +178,15 @@ function receiptShape(){
 }
 function receiptFront(i){
  const u=s((i-118)/47),v=ease((i-164)/11)
- q.save();q.translate(1100-27*u,797+820*(1-ease((i-111)/18))-222*u-.37*(i-144));q.rotate(.039-.085*u)
- const z=.927+.032*u;q.scale(z,z);q.translate(-400,-550)
+ q.save()
+ if(tall){
+   const f=s((i-119)/76),z=.758+.052*f
+   q.translate(438+911*(1-ease((i-111)/15)),678+11*(1-f));q.rotate(.038-.072*f);q.scale(z,z)
+ }else{
+   q.translate(1100-27*u,797+820*(1-ease((i-111)/18))-222*u-.37*(i-144));q.rotate(.039-.085*u)
+   const z=.927+.032*u;q.scale(z,z)
+ }
+ q.translate(-400,-550)
  shadow(45,-2,20,.38);q.drawImage(receipt,0,0);clearShadow()
  text('COSTCO WHOLESALE',400,151,cond(70),ink,'center')
  text('52 WEEKS ENDED AUG 30, 2026',400,214,mono(29),ink,'center')
@@ -299,7 +308,9 @@ function renewal(i){
  text('TRAILING RATE    /    AUG 30, 2026',1514,850,mono(22),white,'right')
  q.restore()
 }
+let portrait
 function frame(i){
+ if(tall)return portrait(i)
  q.save()
  fill(0,0,W,H,ink)
  if(i<81)opening(i)
@@ -314,6 +325,15 @@ function frame(i){
 async function run(){
  cart=await loadImage('art/cart.png');aisle=await loadImage('art/aisle.png')
  back=backdrop();prop=cartCutout();receipt=receiptShape()
+ if(tall)portrait=require('./portrait.cjs')({C,cv,q,back,prop,grain,ink,white,mint,salt,orange,dark,gray,s,ease,cap,pop,sans,cond,mono,serif,fill,rect,line,text,cut,barcode,tile,signature,shadow,clearShadow,receiptFront,stripes})
+ if(tall&&process.argv.includes('--preview')){
+   const o=createCanvas(1250,4*444),cx=o.getContext('2d')
+   const cells=[0,24,55,80,89,102,120,139,170,197,208,223,246,274,308,329,353,381,397,444]
+   for(let [j,i] of cells.entries()){
+     frame(i);cx.drawImage(cv,(j%5)*250,Math.floor(j/5)*444,250,444)
+   }
+   fs.writeFileSync('phone.jpg',o.toBuffer('image/jpeg',93));return
+ }
  if(process.argv.includes('--preview')){
    const o=createCanvas(1500,6*281),cx=o.getContext('2d')
    const cells=[0,24,56,84,93,110,120,139,170,197,208,223,254,284,317,367,396,432]
@@ -322,7 +342,7 @@ async function run(){
    }
    fs.writeFileSync('overview.jpg',o.toBuffer('image/jpeg',93));return
  }
- const ff=spawn(process.env.FFMPEG||'ffmpeg',['-hide_banner','-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s',W+'x'+H,'-r','25','-i','pipe:0','-i','mix.wav','-map','0:v','-map','1:a','-map_metadata','-1','-vf','scale=iw:ih:out_color_matrix=bt709:out_range=tv,format=yuv420p','-af','volume=-1.8dB','-c:v','libx264','-preset','fast','-threads','5','-crf','16','-maxrate','7500k','-bufsize','12500k','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart','-c:a','aac','-b:a','192k','-t','18','Before-the-cart.mp4'],{stdio:['pipe','ignore','inherit']})
+ const ff=spawn(process.env.FFMPEG||'ffmpeg',['-hide_banner','-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s',cv.width+'x'+cv.height,'-r','25','-i','pipe:0','-i','mix.wav','-map','0:v','-map','1:a','-map_metadata','-1','-vf','scale=iw:ih:out_color_matrix=bt709:out_range=tv,format=yuv420p','-af','volume=-1.8dB','-c:v','libx264','-preset','fast','-threads','5','-crf','16','-maxrate','7500k','-bufsize','12500k','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart','-c:a','aac','-b:a','192k','-t','18',file],{stdio:['pipe','ignore','inherit']})
  const done=once(ff,'exit')
  for(let i=0;i<C.frames;i++){
     frame(i)
@@ -331,6 +351,6 @@ async function run(){
  ff.stdin.end()
  const [code]=await done
  if(code!==0)throw Error('ffmpeg '+code)
- console.log('Before-the-cart.mp4',fs.statSync('Before-the-cart.mp4').size)
+ console.log(file,fs.statSync(file).size)
 }
 run().catch(e=>{console.error(e);process.exitCode=1})

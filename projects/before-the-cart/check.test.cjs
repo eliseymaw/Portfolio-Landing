@@ -49,3 +49,41 @@ test("narration contains five verified PCM takes", () => {
     assert.equal(crypto.createHash("sha256").update(pcm).digest("hex"),line.split("  ")[0]);
   }
 });
+
+test("all spoken words in the portrait cut follow the caption timing and transcript", () => {
+  const cues = JSON.parse(read("source/words.json"));
+  const captions = T.fromSrt(read("captions.srt"), facts.frames);
+  const words = cues.flatMap(cue => cue.words);
+  const text = words.map(pair => pair[1]).join(" ");
+  assert.equal(text, captions.map(c => c.text).join(" ").replace(/\s+/g," "));
+  assert.ok(read("index.html").includes(text));
+  let end = 0;
+  for (const cue of cues) {
+    assert.ok(cue.words[0][0] >= end);
+    assert.ok(Number.isInteger(cue.end) && cue.end <= facts.frames);
+    let at = cue.words[0][0] - 1;
+    for (const [frame, word] of cue.words) {
+      assert.ok(Number.isInteger(frame) && frame > at && frame < cue.end);
+      const caption = captions.find(c => frame >= c.a && frame < c.b);
+      assert.ok(caption && caption.text.split(/\s+/).includes(word), word);
+      at = frame;
+    }
+    end = cue.end;
+  }
+  assert.equal(end, captions.at(-1).b);
+});
+
+test("portrait graphics use the same reported values and labels as the wide version", () => {
+  const portrait = read("source/portrait.cjs");
+  const page = read("index.html");
+  assert.ok(portrait.includes("C.fees/C.revenue"));
+  assert.ok(portrait.includes("C.renewal.toFixed(1)"));
+  for (const n of [facts.fees, facts.revenue]) {
+    const label = "$" + (n / 1000).toFixed(3);
+    assert.ok(portrait.includes(label) && page.includes(label));
+  }
+  for (const file of ["Before-the-cart.mp4", "Before-the-cart-Shorts.mp4", "opening.jpg", "vertical.jpg"]) {
+    assert.ok(read("story.js").includes(file));
+    assert.ok(fs.statSync(path.join(__dirname, file)).size > 0);
+  }
+});
