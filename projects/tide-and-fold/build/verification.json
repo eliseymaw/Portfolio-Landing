@@ -1,0 +1,120 @@
+[
+  {
+    "name": "Tide",
+    "unit": "mm",
+    "span_mm": [
+      262.597,
+      133.213,
+      344.271
+    ],
+    "bounds_mm": [
+      [
+        -131.211066,
+        -66.859284,
+        -170.827662
+      ],
+      [
+        131.386284,
+        66.353413,
+        173.443273
+      ]
+    ],
+    "volume_mm3": 3393368.2836,
+    "files": {
+      "Tide.3dm": "471a0a0ca8d432a1f031ef977005010d78abb31c2d8822c15f3b3e7ad68fd59f",
+      "Tide.step": "9365c929953f1a8b989ed482d7d792c53c8450c2cb74c7a7e6bc96ac54e3126f",
+      "Tide.stl": "5616f920f49294a89c1869bae473dd0831b1bfb46de899205caf4b2ac550ad14"
+    },
+    "openNURBS": {
+      "valid": true,
+      "solid": true,
+      "manifold": true,
+      "naked_edges": 0,
+      "faces": 1,
+      "degree": [
+        3,
+        3
+      ],
+      "periodic": [
+        true,
+        true
+      ],
+      "file_version": 80
+    },
+    "step": {
+      "valid": true,
+      "solids": 1,
+      "faces": 1,
+      "compared_surface_points": 2145,
+      "max_sample_distance_mm": 8.09661585312801e-11
+    },
+    "stl": {
+      "triangles": 106190,
+      "vertices": 53095,
+      "watertight": true,
+      "consistent_winding": true,
+      "boundary_edges": 0,
+      "relative_volume_change": -0.00056737,
+      "max_bounds_change_mm": 0.010825
+    }
+  },
+  {
+    "name": "Fold",
+    "unit": "mm",
+    "span_mm": [
+      344.11,
+      150.792,
+      259.08
+    ],
+    "bounds_mm": [
+      [
+        -173.006698,
+        -75.612813,
+        -128.537173
+      ],
+      [
+        171.1038,
+        75.179233,
+        130.543297
+      ]
+    ],
+    "volume_mm3": 2478928.4774,
+    "files": {
+      "Fold.3dm": "168df567961a70877ffd84ab9279aa88031aad6ba614a979258391d66e854051",
+      "Fold.step": "deab347814f285a95c293ef2f7dba29f9fe67b1da6c04e5de0eee2d6e16e0998",
+      "Fold.stl": "2d61e9a3a7616ce93a97e02ca797bfdf36e1120d6c5aff583c2d9a6ed8f75eb2"
+    },
+    "openNURBS": {
+      "valid": true,
+      "solid": true,
+      "manifold": true,
+      "naked_edges": 0,
+      "faces": 1,
+      "degree": [
+        3,
+        3
+      ],
+      "periodic": [
+        true,
+        true
+      ],
+      "file_version": 80
+    },
+    "step": {
+      "valid": true,
+      "solids": 1,
+      "faces": 1,
+      "compared_surface_points": 2145,
+      "max_sample_distance_mm": 8.17977819675678e-11
+    },
+    "stl": {
+      "triangles": 101006,
+      "vertices": 50503,
+      "watertight": true,
+      "consistent_winding": true,
+      "boundary_edges": 0,
+      "relative_volume_change": -0.00051365,
+      "max_bounds_change_mm": 0.010106
+    }
+  }
+]

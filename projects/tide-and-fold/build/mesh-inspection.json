@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Tide",
+    "vertices": 53095,
+    "faces": 106190,
+    "non_adjacent_overlaps": 0
+  },
+  {
+    "name": "Fold",
+    "vertices": 50503,
+    "faces": 101006,
+    "non_adjacent_overlaps": 0
+  }
+]

@@ -1,0 +1,7 @@
+# Finished demo models and renders are part of these examples.
+!morning/build/
+!tide-and-fold/build/
+!floating-post/build/
+!shell-film/build/
+*.blend1
+*.blend2

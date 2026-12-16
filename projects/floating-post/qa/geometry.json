@@ -1,0 +1,541 @@
+{
+  "rounding_mm": 1,
+  "models": [
+    {
+      "file": "Post.fbx",
+      "passed": true,
+      "blender": "5.3.1",
+      "sha256": "8f4e2a1757b9beefe7d98ca38195f42f22a1020034e32653c487139c1fe3bc9a",
+      "extent_m": [
+        52.2,
+        36.2,
+        4.74
+      ],
+      "floor_base_m": -0.24,
+      "wall_top_m": 4.5,
+      "wall_thickness_m": 0.2,
+      "grid_floor_m2": 1616.0,
+      "reachable_cells": 101,
+      "boundary_segments": 109,
+      "openings": [
+        {
+          "edge": [
+            "H",
+            3,
+            2
+          ],
+          "rooms": "Ac",
+          "center_xy_m": [
+            14.0,
+            8.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "H",
+            3,
+            7
+          ],
+          "rooms": "cI",
+          "center_xy_m": [
+            14.0,
+            28.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "H",
+            4,
+            3
+          ],
+          "rooms": "cD",
+          "center_xy_m": [
+            18.0,
+            12.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "H",
+            6,
+            7
+          ],
+          "rooms": "cJ",
+          "center_xy_m": [
+            26.0,
+            28.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "H",
+            8,
+            2
+          ],
+          "rooms": "Bc",
+          "center_xy_m": [
+            34.0,
+            8.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "H",
+            8,
+            6
+          ],
+          "rooms": "Fc",
+          "center_xy_m": [
+            34.0,
+            24.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "H",
+            9,
+            7
+          ],
+          "rooms": "cK",
+          "center_xy_m": [
+            38.0,
+            28.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "V",
+            2,
+            2
+          ],
+          "rooms": "Wc",
+          "center_xy_m": [
+            8.0,
+            10.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "V",
+            2,
+            5
+          ],
+          "rooms": "Gc",
+          "center_xy_m": [
+            8.0,
+            22.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "V",
+            3,
+            4
+          ],
+          "rooms": "cD",
+          "center_xy_m": [
+            12.0,
+            18.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "V",
+            5,
+            8
+          ],
+          "rooms": "IJ",
+          "center_xy_m": [
+            20.0,
+            34.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "V",
+            6,
+            1
+          ],
+          "rooms": "AB",
+          "center_xy_m": [
+            24.0,
+            6.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "V",
+            7,
+            4
+          ],
+          "rooms": "DF",
+          "center_xy_m": [
+            28.0,
+            18.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "V",
+            8,
+            8
+          ],
+          "rooms": "JK",
+          "center_xy_m": [
+            32.0,
+            34.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "V",
+            10,
+            4
+          ],
+          "rooms": "Fc",
+          "center_xy_m": [
+            40.0,
+            18.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "V",
+            11,
+            2
+          ],
+          "rooms": "cE",
+          "center_xy_m": [
+            44.0,
+            10.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "V",
+            11,
+            5
+          ],
+          "rooms": "cH",
+          "center_xy_m": [
+            44.0,
+            22.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        }
+      ],
+      "blocks": {
+        "Crown": 17,
+        "Floor": 101,
+        "Post": 99,
+        "Wall": 126
+      },
+      "matched_files": [
+        "metrics.json",
+        "Level-00.svg",
+        "Outline.svg"
+      ]
+    },
+    {
+      "file": "Post.glb",
+      "passed": true,
+      "blender": "5.3.1",
+      "sha256": "b47246f2f46578b794b46382d6f174ebfd9fff4fcb56c352cf2adc70000123d7",
+      "extent_m": [
+        52.2,
+        36.2,
+        4.74
+      ],
+      "floor_base_m": -0.24,
+      "wall_top_m": 4.5,
+      "wall_thickness_m": 0.2,
+      "grid_floor_m2": 1616.0,
+      "reachable_cells": 101,
+      "boundary_segments": 109,
+      "openings": [
+        {
+          "edge": [
+            "H",
+            3,
+            2
+          ],
+          "rooms": "Ac",
+          "center_xy_m": [
+            14.0,
+            8.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "H",
+            3,
+            7
+          ],
+          "rooms": "cI",
+          "center_xy_m": [
+            14.0,
+            28.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "H",
+            4,
+            3
+          ],
+          "rooms": "cD",
+          "center_xy_m": [
+            18.0,
+            12.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "H",
+            6,
+            7
+          ],
+          "rooms": "cJ",
+          "center_xy_m": [
+            26.0,
+            28.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "H",
+            8,
+            2
+          ],
+          "rooms": "Bc",
+          "center_xy_m": [
+            34.0,
+            8.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "H",
+            8,
+            6
+          ],
+          "rooms": "Fc",
+          "center_xy_m": [
+            34.0,
+            24.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "H",
+            9,
+            7
+          ],
+          "rooms": "cK",
+          "center_xy_m": [
+            38.0,
+            28.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "V",
+            2,
+            2
+          ],
+          "rooms": "Wc",
+          "center_xy_m": [
+            8.0,
+            10.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "V",
+            2,
+            5
+          ],
+          "rooms": "Gc",
+          "center_xy_m": [
+            8.0,
+            22.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "V",
+            3,
+            4
+          ],
+          "rooms": "cD",
+          "center_xy_m": [
+            12.0,
+            18.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "V",
+            5,
+            8
+          ],
+          "rooms": "IJ",
+          "center_xy_m": [
+            20.0,
+            34.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "V",
+            6,
+            1
+          ],
+          "rooms": "AB",
+          "center_xy_m": [
+            24.0,
+            6.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "V",
+            7,
+            4
+          ],
+          "rooms": "DF",
+          "center_xy_m": [
+            28.0,
+            18.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "V",
+            8,
+            8
+          ],
+          "rooms": "JK",
+          "center_xy_m": [
+            32.0,
+            34.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "V",
+            10,
+            4
+          ],
+          "rooms": "Fc",
+          "center_xy_m": [
+            40.0,
+            18.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "V",
+            11,
+            2
+          ],
+          "rooms": "cE",
+          "center_xy_m": [
+            44.0,
+            10.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        },
+        {
+          "edge": [
+            "V",
+            11,
+            5
+          ],
+          "rooms": "cH",
+          "center_xy_m": [
+            44.0,
+            22.0
+          ],
+          "width_m": 2.4,
+          "height_m": 2.8
+        }
+      ],
+      "blocks": {
+        "Crown": 17,
+        "Floor": 101,
+        "Post": 99,
+        "Wall": 126
+      },
+      "matched_files": [
+        "metrics.json",
+        "Level-00.svg",
+        "Outline.svg"
+      ]
+    }
+  ]
+}

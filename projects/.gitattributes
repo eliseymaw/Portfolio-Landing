@@ -13,6 +13,7 @@
 *.fbx binary
 *.glb binary
 *.stl binary
+*.step binary
 *.wav binary
 *.mp3 binary
 *.mp4 binary
