@@ -36,6 +36,8 @@
 
 ## Предметы, интерьеры и движение
 
+[Спарта и Хук](https://eliseymaw.github.io/sayeli-portfolio/projects/edits/) — два музыкальных монтажа. Посмотрите, как на лице боксёра появляется бронзовый шлем, или замедлите [переход из игры в комнату](https://eliseymaw.github.io/sayeli-portfolio/projects/edits/#hook). [Кадры и авторы](edits/).
+
 [Титры для рилса](https://eliseymaw.github.io/sayeli-portfolio/projects/title-studio/) — найдите черепаху в кадре дважды, измените паузу и сохраните свои титры. [Исходники и сборка видео](title-studio/).
 
 [Как склеить реплики и сохранить синхронные субтитры](voice-cut/) — послушайте [десятисекундный пример](voice-cut/example.mp3) и сравните [выбор дублей](voice-cut/example.json) с [готовыми титрами](voice-cut/example.srt).
